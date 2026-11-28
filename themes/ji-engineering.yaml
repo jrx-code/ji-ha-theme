@@ -30,7 +30,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -234,7 +234,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -438,7 +438,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -642,7 +642,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -846,7 +846,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -1050,7 +1050,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -1254,7 +1254,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -1458,7 +1458,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -1662,7 +1662,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -1866,7 +1866,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -2070,7 +2070,7 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # tight JI radii (buttons/chips 5, cards 8)
+  # JI radii (buttons 5px, cards 8px)
   ha-card-border-radius: "8px"
   mdc-shape-small: "5px"
   mdc-shape-medium: "8px"
@@ -2254,3 +2254,919 @@
       ji-danger-bg: "#3F1515"
       ji-info: "#6FD0B8"
       ji-info-bg: "#0C2E28"
+
+# JI Baltic Ops — Style: frosted glass, diagonal hairlines, pill buttons, serif headings.
+"JI Baltic Ops":
+  # typefaces (registered by ji-font.js via frontend.extra_module_url; falls back if absent)
+  ji-font-sans: "'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+  ji-font-mono: "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
+  ji-font-heading: "'IBM Plex Serif',Georgia,'Times New Roman',serif"
+  ha-font-family-body: var(--ji-font-sans)
+  ha-font-family-heading: var(--ji-font-heading)
+  ha-font-family-longform: var(--ji-font-sans)
+  primary-font-family: var(--ji-font-sans)
+  paper-font-common-base_-_font-family: var(--ji-font-sans)
+  code-font-family: var(--ji-font-mono)
+  mdc-typography-body1-font-family: var(--ji-font-sans)
+  mdc-typography-body2-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle1-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle2-font-family: var(--ji-font-sans)
+  mdc-typography-caption-font-family: var(--ji-font-sans)
+  mdc-typography-button-font-family: var(--ji-font-sans)
+  mdc-typography-headline6-font-family: var(--ji-font-sans)
+  mdc-typography-overline-font-family: var(--ji-font-sans)
+  # JI radii (buttons 999px, cards 8px)
+  ha-card-border-radius: "8px"
+  mdc-shape-small: "999px"
+  mdc-shape-medium: "8px"
+  mdc-shape-large: "8px"
+  ha-card-border-width: "1px"
+  button-card-border-radius: "999px"
+  card-mod-theme: "JI Baltic Ops"
+  card-mod-card: |
+    ha-card {
+      position: relative;
+      border: 1px solid var(--ji-outline);
+      background: var(--ji-st-panel);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    ha-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 3px;
+      height: 20px;
+      border-radius: 0 2px 2px 0;
+      background: var(--ji-primary);
+      z-index: 1;
+      pointer-events: none;
+    }
+  modes:
+    light:
+      primary-text-color: "#101828"
+      secondary-text-color: "#475467"
+      text-primary-color: "#FFFFFF"
+      disabled-text-color: "#CBD8E3"
+      primary-color: "#1557C0"
+      light-primary-color: "#EAF1FC"
+      dark-primary-color: "#0F47A3"
+      accent-color: "#189CE4"
+      primary-background-color: "#F4F8FB"
+      secondary-background-color: "#EEF4F9"
+      card-background-color: "#FFFFFF"
+      ha-card-background: "#FFFFFF"
+      ha-card-border-color: "#DDE7EF"
+      divider-color: "#DDE7EF"
+      app-header-background-color: "#FFFFFF"
+      app-header-text-color: "#101828"
+      app-header-selection-bar-color: "#1557C0"
+      sidebar-background-color: "#FFFFFF"
+      sidebar-text-color: "#475467"
+      sidebar-icon-color: "#475467"
+      sidebar-selected-text-color: "#1557C0"
+      sidebar-selected-icon-color: "#1557C0"
+      state-icon-color: "#475467"
+      state-icon-active-color: "#1557C0"
+      state-active-color: "#1557C0"
+      paper-item-icon-color: "#475467"
+      paper-item-icon-active-color: "#1557C0"
+      switch-checked-color: "#1557C0"
+      switch-checked-button-color: "#1557C0"
+      switch-checked-track-color: "#EAF1FC"
+      switch-unchecked-button-color: "#475467"
+      switch-unchecked-track-color: "#CBD8E3"
+      paper-toggle-button-checked-button-color: "#1557C0"
+      paper-toggle-button-checked-bar-color: "#1557C0"
+      paper-slider-active-color: "#1557C0"
+      paper-slider-knob-color: "#1557C0"
+      error-color: "#B42318"
+      warning-color: "#8A3B05"
+      success-color: "#137547"
+      info-color: "#1550A8"
+      mdc-theme-primary: "#1557C0"
+      mdc-theme-secondary: "#189CE4"
+      mdc-theme-on-primary: "#FFFFFF"
+      mdc-theme-surface: "#FFFFFF"
+      mdc-theme-on-surface: "#101828"
+      label-badge-background-color: "#FFFFFF"
+      label-badge-text-color: "#101828"
+      label-badge-red: "#B42318"
+      label-badge-green: "#137547"
+      label-badge-blue: "#1550A8"
+      label-badge-yellow: "#8A3B05"
+      table-row-background-color: "#FFFFFF"
+      table-row-alternative-background-color: "#EEF4F9"
+      code-editor-background-color: "#EEF4F9"
+      rgb-primary-color: "21, 87, 192"
+      rgb-accent-color: "24, 156, 228"
+      rgb-primary-text-color: "16, 24, 40"
+      rgb-card-background-color: "255, 255, 255"
+      ji-primary: "#1557C0"
+      ji-on-primary: "#FFFFFF"
+      ji-primary-container: "#EAF1FC"
+      ji-on-primary-container: "#0C3C87"
+      ji-accent: "#189CE4"
+      ji-bg: "#F4F8FB"
+      ji-surface: "#FFFFFF"
+      ji-on-surface: "#101828"
+      ji-surface-variant: "#EEF4F9"
+      ji-on-surface-variant: "#475467"
+      ji-outline: "#CBD8E3"
+      ji-outline-variant: "#DDE7EF"
+      ji-success: "#137547"
+      ji-success-bg: "#E6F4EC"
+      ji-warning: "#8A3B05"
+      ji-warning-bg: "#FDEBD8"
+      ji-danger: "#B42318"
+      ji-danger-bg: "#FDE2E2"
+      ji-info: "#1550A8"
+      ji-info-bg: "#E8F0FD"
+      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
+      ji-st-panel: "rgba(255,255,255,.74)"
+      ji-st-hair: "rgba(24,156,228,.16)"
+      ji-st-track: "#E4E7EC"
+      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.16) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
+    dark:
+      primary-text-color: "#ECEFF3"
+      secondary-text-color: "#A9B1BD"
+      text-primary-color: "#071F47"
+      disabled-text-color: "#2F3A47"
+      primary-color: "#5FB3F0"
+      light-primary-color: "#13263F"
+      dark-primary-color: "#8EC1FF"
+      accent-color: "#189CE4"
+      primary-background-color: "#121821"
+      secondary-background-color: "#1F2631"
+      card-background-color: "#181E27"
+      ha-card-background: "#181E27"
+      ha-card-border-color: "#253040"
+      divider-color: "#253040"
+      app-header-background-color: "#181E27"
+      app-header-text-color: "#ECEFF3"
+      app-header-selection-bar-color: "#5FB3F0"
+      sidebar-background-color: "#181E27"
+      sidebar-text-color: "#A9B1BD"
+      sidebar-icon-color: "#A9B1BD"
+      sidebar-selected-text-color: "#5FB3F0"
+      sidebar-selected-icon-color: "#5FB3F0"
+      state-icon-color: "#A9B1BD"
+      state-icon-active-color: "#5FB3F0"
+      state-active-color: "#5FB3F0"
+      paper-item-icon-color: "#A9B1BD"
+      paper-item-icon-active-color: "#5FB3F0"
+      switch-checked-color: "#5FB3F0"
+      switch-checked-button-color: "#5FB3F0"
+      switch-checked-track-color: "#13263F"
+      switch-unchecked-button-color: "#A9B1BD"
+      switch-unchecked-track-color: "#2F3A47"
+      paper-toggle-button-checked-button-color: "#5FB3F0"
+      paper-toggle-button-checked-bar-color: "#5FB3F0"
+      paper-slider-active-color: "#5FB3F0"
+      paper-slider-knob-color: "#5FB3F0"
+      error-color: "#C5221A"
+      warning-color: "#FFB870"
+      success-color: "#45C98A"
+      info-color: "#8EC1FF"
+      mdc-theme-primary: "#5FB3F0"
+      mdc-theme-secondary: "#189CE4"
+      mdc-theme-on-primary: "#071F47"
+      mdc-theme-surface: "#181E27"
+      mdc-theme-on-surface: "#ECEFF3"
+      label-badge-background-color: "#181E27"
+      label-badge-text-color: "#ECEFF3"
+      label-badge-red: "#C5221A"
+      label-badge-green: "#45C98A"
+      label-badge-blue: "#8EC1FF"
+      label-badge-yellow: "#FFB870"
+      table-row-background-color: "#181E27"
+      table-row-alternative-background-color: "#1F2631"
+      code-editor-background-color: "#1F2631"
+      rgb-primary-color: "95, 179, 240"
+      rgb-accent-color: "24, 156, 228"
+      rgb-primary-text-color: "236, 239, 243"
+      rgb-card-background-color: "24, 30, 39"
+      ji-primary: "#5FB3F0"
+      ji-on-primary: "#071F47"
+      ji-primary-container: "#13263F"
+      ji-on-primary-container: "#CFE4FB"
+      ji-accent: "#189CE4"
+      ji-bg: "#121821"
+      ji-surface: "#181E27"
+      ji-on-surface: "#ECEFF3"
+      ji-surface-variant: "#1F2631"
+      ji-on-surface-variant: "#A9B1BD"
+      ji-outline: "#2F3A47"
+      ji-outline-variant: "#253040"
+      ji-success: "#45C98A"
+      ji-success-bg: "#13291E"
+      ji-warning: "#FFB870"
+      ji-warning-bg: "#3A2410"
+      ji-danger: "#C5221A"
+      ji-danger-bg: "#3F1515"
+      ji-info: "#8EC1FF"
+      ji-info-bg: "#13263F"
+      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
+      ji-st-panel: "rgba(24,28,35,.72)"
+      ji-st-hair: "rgba(24,156,228,.13)"
+      ji-st-track: "#2A303A"
+      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.13) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
+
+# JI Khaki Field — Style: staff map sheet, contour lines, km grid, hazard tape on hover.
+"JI Khaki Field":
+  # typefaces (registered by ji-font.js via frontend.extra_module_url; falls back if absent)
+  ji-font-sans: "'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif"
+  ji-font-mono: "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
+  ji-font-heading: "'Saira Stencil One','IBM Plex Sans Condensed',sans-serif"
+  ha-font-family-body: var(--ji-font-sans)
+  ha-font-family-heading: var(--ji-font-heading)
+  ha-font-family-longform: var(--ji-font-sans)
+  primary-font-family: var(--ji-font-sans)
+  paper-font-common-base_-_font-family: var(--ji-font-sans)
+  code-font-family: var(--ji-font-mono)
+  mdc-typography-body1-font-family: var(--ji-font-sans)
+  mdc-typography-body2-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle1-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle2-font-family: var(--ji-font-sans)
+  mdc-typography-caption-font-family: var(--ji-font-sans)
+  mdc-typography-button-font-family: var(--ji-font-sans)
+  mdc-typography-headline6-font-family: var(--ji-font-sans)
+  mdc-typography-overline-font-family: var(--ji-font-sans)
+  # JI radii (buttons 2px, cards 0px)
+  ha-card-border-radius: "0px"
+  mdc-shape-small: "2px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  ha-card-border-width: "1px"
+  button-card-border-radius: "2px"
+  card-mod-theme: "JI Khaki Field"
+  card-mod-card: |
+    @keyframes ji-st-tape { to { background-position: 12px 0; } }
+    ha-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--ji-st-panel);
+      border: 1.5px solid var(--primary-text-color);
+      box-shadow: 0 0 0 3px var(--card-background-color), 0 0 0 4px var(--ji-outline);
+    }
+    ha-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(-45deg, var(--ji-st-haz) 25%, #1B1B12 25% 50%, var(--ji-st-haz) 50% 75%, #1B1B12 75%) 0 0 / 12px 12px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1);
+      animation: ji-st-tape 1.4s linear .35s infinite paused;
+    }
+    ha-card:hover::after, ha-card:focus-within::after {
+      transform: scaleX(1);
+      animation-play-state: running;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card::after { animation: none; transition: none; }
+    }
+    :host(hui-heading-card) ha-card::after { display: none; }
+  modes:
+    light:
+      primary-text-color: "#22261A"
+      secondary-text-color: "#565B44"
+      text-primary-color: "#F1ECD6"
+      disabled-text-color: "#9C9572"
+      primary-color: "#4B5320"
+      light-primary-color: "#DAD6B4"
+      dark-primary-color: "#4B5320"
+      accent-color: "#E3B505"
+      primary-background-color: "#E6E0C8"
+      secondary-background-color: "#E2DCC2"
+      card-background-color: "#F0EBD6"
+      ha-card-background: "#F0EBD6"
+      ha-card-border-color: "#C6BF9F"
+      divider-color: "#C6BF9F"
+      app-header-background-color: "#F0EBD6"
+      app-header-text-color: "#22261A"
+      app-header-selection-bar-color: "#4B5320"
+      sidebar-background-color: "#F0EBD6"
+      sidebar-text-color: "#565B44"
+      sidebar-icon-color: "#565B44"
+      sidebar-selected-text-color: "#4B5320"
+      sidebar-selected-icon-color: "#4B5320"
+      state-icon-color: "#565B44"
+      state-icon-active-color: "#4B5320"
+      state-active-color: "#4B5320"
+      paper-item-icon-color: "#565B44"
+      paper-item-icon-active-color: "#4B5320"
+      switch-checked-color: "#4B5320"
+      switch-checked-button-color: "#4B5320"
+      switch-checked-track-color: "#DAD6B4"
+      switch-unchecked-button-color: "#565B44"
+      switch-unchecked-track-color: "#9C9572"
+      paper-toggle-button-checked-button-color: "#4B5320"
+      paper-toggle-button-checked-bar-color: "#4B5320"
+      paper-slider-active-color: "#4B5320"
+      paper-slider-knob-color: "#4B5320"
+      error-color: "#B42318"
+      warning-color: "#9A3A15"
+      success-color: "#3E6B1F"
+      info-color: "#26508C"
+      mdc-theme-primary: "#4B5320"
+      mdc-theme-secondary: "#E3B505"
+      mdc-theme-on-primary: "#F1ECD6"
+      mdc-theme-surface: "#F0EBD6"
+      mdc-theme-on-surface: "#22261A"
+      label-badge-background-color: "#F0EBD6"
+      label-badge-text-color: "#22261A"
+      label-badge-red: "#B42318"
+      label-badge-green: "#3E6B1F"
+      label-badge-blue: "#26508C"
+      label-badge-yellow: "#9A3A15"
+      table-row-background-color: "#F0EBD6"
+      table-row-alternative-background-color: "#E2DCC2"
+      code-editor-background-color: "#E2DCC2"
+      rgb-primary-color: "75, 83, 32"
+      rgb-accent-color: "227, 181, 5"
+      rgb-primary-text-color: "34, 38, 26"
+      rgb-card-background-color: "240, 235, 214"
+      ji-primary: "#4B5320"
+      ji-on-primary: "#F1ECD6"
+      ji-primary-container: "#DAD6B4"
+      ji-on-primary-container: "#2C3112"
+      ji-accent: "#E3B505"
+      ji-bg: "#E6E0C8"
+      ji-surface: "#F0EBD6"
+      ji-on-surface: "#22261A"
+      ji-surface-variant: "#E2DCC2"
+      ji-on-surface-variant: "#565B44"
+      ji-outline: "#9C9572"
+      ji-outline-variant: "#C6BF9F"
+      ji-success: "#3E6B1F"
+      ji-success-bg: "#E6F4EC"
+      ji-warning: "#9A3A15"
+      ji-warning-bg: "#FDEBD8"
+      ji-danger: "#B42318"
+      ji-danger-bg: "#FDE2E2"
+      ji-info: "#26508C"
+      ji-info-bg: "#E8F0FD"
+      ji-st-page: "#E6E0C8"
+      ji-st-panel: "rgba(240,235,214,.93)"
+      ji-st-deep: "#343A17"
+      ji-st-haz: "#E3B505"
+      ji-st-grid: "rgba(38,78,140,.26)"
+      ji-st-contour: "rgba(139,98,46,.42)"
+      ji-st-banner: "#3E6B1F"
+      ji-st-on-banner: "#F4F7EC"
+      lovelace-background: "linear-gradient(rgba(38,78,140,.26) 1px,transparent 1px) 0 0/96px 96px, linear-gradient(90deg,rgba(38,78,140,.26) 1px,transparent 1px) 0 0/96px 96px, url('data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"560\" height=\"560\" fill=\"none\" stroke=\"rgba%28139%2C98%2C46%2C.42%29\"%3E%3Cpath d=\"M278 170 L281 178 L282 185 L279 193 L275 200 L268 207 L260 212 L251 217 L242 222 L233 225 L224 229 L216 233 L207 236 L199 240 L190 243 L180 245 L170 246 L160 247 L150 247 L140 246 L130 245 L121 243 L111 241 L101 240 L91 238 L80 236 L70 234 L59 231 L49 227 L40 221 L33 215 L29 208 L27 200 L28 192 L30 184 L34 177 L38 170 L42 164 L45 158 L48 152 L49 146 L51 139 L52 132 L55 126 L58 119 L63 112 L70 107 L78 102 L87 98 L97 95 L108 92 L118 90 L129 89 L139 88 L150 87 L161 87 L172 87 L183 88 L193 91 L203 95 L211 100 L218 105 L224 111 L229 118 L233 124 L237 130 L241 135 L247 140 L253 145 L260 150 L267 156 L273 163 L278 170Z\" stroke-width=\"2\"/%3E%3Cpath d=\"M253 170 L254 176 L253 182 L250 188 L245 193 L239 198 L233 202 L226 206 L220 209 L214 213 L208 216 L202 219 L195 222 L188 225 L181 227 L174 228 L166 229 L158 229 L150 229 L142 229 L135 228 L127 227 L119 227 L111 226 L102 225 L93 224 L85 222 L77 219 L70 215 L64 210 L60 205 L58 199 L58 192 L59 186 L61 180 L64 175 L66 170 L67 165 L68 160 L69 155 L69 150 L70 145 L71 140 L73 134 L77 129 L82 124 L87 120 L94 117 L102 114 L109 112 L117 110 L125 108 L133 106 L141 105 L150 104 L159 104 L167 105 L175 107 L183 109 L190 113 L196 117 L201 122 L205 126 L209 131 L213 135 L217 139 L222 142 L228 146 L234 150 L240 154 L246 159 L250 164 L253 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M227 170 L227 174 L225 179 L222 183 L218 187 L214 190 L210 193 L206 196 L202 199 L198 202 L193 204 L189 207 L184 209 L179 211 L173 212 L167 213 L161 213 L156 214 L150 213 L144 213 L139 213 L133 213 L126 213 L120 213 L113 213 L106 212 L100 210 L95 207 L90 203 L87 199 L85 195 L85 190 L85 186 L86 181 L87 177 L88 174 L88 170 L88 166 L88 163 L87 159 L87 155 L88 151 L89 147 L92 143 L95 139 L99 136 L104 133 L109 131 L114 129 L120 127 L125 125 L131 123 L137 122 L144 121 L150 121 L156 121 L163 122 L169 124 L174 126 L179 129 L183 132 L186 136 L190 139 L193 141 L197 144 L201 146 L206 148 L211 151 L216 154 L221 157 L224 161 L227 166 L227 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M203 170 L202 173 L200 176 L198 179 L196 181 L193 183 L191 186 L188 188 L186 190 L183 192 L180 194 L177 196 L173 197 L170 198 L166 199 L162 199 L158 199 L154 200 L150 200 L146 200 L142 201 L138 201 L133 201 L128 201 L124 201 L119 199 L115 198 L112 195 L110 193 L108 190 L108 186 L107 183 L107 180 L108 178 L108 175 L107 172 L107 170 L106 167 L106 165 L105 162 L105 159 L106 156 L108 154 L110 151 L112 149 L115 147 L118 145 L122 143 L125 142 L129 140 L133 139 L137 137 L141 136 L146 136 L150 136 L154 137 L159 138 L162 139 L166 141 L169 143 L172 145 L174 147 L177 149 L180 150 L183 151 L187 153 L191 154 L194 156 L198 158 L200 161 L202 164 L203 167 L203 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M181 170 L180 172 L179 173 L178 175 L177 176 L176 178 L174 179 L173 181 L172 182 L170 183 L168 184 L166 185 L164 186 L162 187 L159 187 L157 187 L155 188 L152 188 L150 188 L148 189 L145 189 L142 189 L139 190 L137 189 L134 189 L131 188 L129 186 L128 185 L127 183 L126 181 L126 179 L126 178 L125 176 L125 174 L125 173 L124 172 L123 170 L123 168 L122 167 L122 165 L123 163 L123 162 L124 160 L126 159 L127 157 L129 156 L131 155 L133 154 L135 153 L137 152 L140 151 L142 150 L145 150 L147 150 L150 150 L153 150 L155 151 L157 152 L159 153 L161 154 L163 155 L164 156 L166 157 L169 158 L171 158 L173 159 L176 160 L178 161 L180 163 L181 165 L181 166 L181 168 L181 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M555 400 L552 408 L549 417 L545 424 L541 432 L538 439 L533 447 L529 454 L523 460 L516 466 L509 471 L500 474 L492 478 L483 480 L475 482 L466 485 L458 488 L449 491 L440 494 L430 497 L420 499 L409 500 L398 500 L388 497 L378 493 L370 486 L364 479 L359 470 L356 461 L353 452 L352 444 L350 436 L347 429 L345 422 L341 415 L338 408 L335 400 L333 392 L332 384 L333 375 L335 367 L338 359 L343 352 L348 345 L354 338 L360 331 L367 325 L374 319 L382 313 L390 308 L400 304 L409 301 L420 300 L430 301 L440 304 L449 307 L458 312 L466 317 L473 321 L481 325 L488 328 L496 331 L505 333 L515 336 L524 339 L534 343 L542 349 L549 356 L554 364 L557 373 L558 382 L557 391 L555 400Z\" stroke-width=\"2\"/%3E%3Cpath d=\"M527 400 L526 406 L524 413 L522 419 L519 425 L517 431 L513 437 L509 442 L504 447 L499 451 L492 454 L486 457 L480 459 L473 462 L467 464 L461 467 L454 470 L447 473 L440 476 L432 479 L424 480 L415 480 L407 479 L399 475 L393 471 L387 465 L383 459 L380 452 L377 445 L375 439 L373 433 L370 428 L367 423 L364 418 L361 412 L358 406 L356 400 L355 394 L355 387 L356 381 L358 374 L361 368 L365 362 L369 357 L373 351 L377 346 L382 340 L388 335 L394 331 L401 327 L408 325 L416 324 L425 324 L432 326 L440 328 L447 331 L453 334 L460 337 L466 339 L472 341 L479 342 L486 344 L493 345 L501 347 L509 350 L516 354 L521 359 L526 365 L528 372 L530 379 L530 386 L529 393 L527 400Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M504 400 L503 405 L502 409 L501 414 L499 419 L497 423 L494 427 L491 431 L487 434 L483 437 L478 439 L474 441 L469 444 L465 446 L461 449 L456 452 L451 454 L446 457 L440 459 L434 461 L428 461 L421 460 L416 458 L411 455 L406 451 L403 446 L400 441 L397 437 L395 433 L393 429 L390 425 L387 421 L384 417 L382 414 L379 409 L377 405 L376 400 L376 395 L377 390 L378 386 L379 381 L382 376 L384 372 L386 368 L389 363 L392 359 L396 355 L400 351 L405 348 L411 346 L417 345 L423 345 L429 346 L435 347 L440 349 L445 351 L450 353 L454 354 L459 354 L464 355 L470 355 L476 356 L482 357 L488 359 L493 362 L497 365 L501 370 L503 375 L504 380 L505 385 L505 390 L504 395 L504 400Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M484 400 L484 403 L483 407 L482 410 L481 413 L479 416 L477 418 L474 421 L472 423 L469 425 L466 427 L463 428 L460 430 L458 433 L455 435 L452 437 L448 439 L444 441 L440 442 L436 443 L431 442 L427 441 L424 439 L420 436 L418 433 L416 430 L413 427 L412 425 L409 422 L407 420 L405 417 L403 415 L401 412 L399 410 L397 407 L396 403 L396 400 L396 397 L396 393 L397 390 L398 387 L399 384 L401 380 L402 377 L404 374 L406 371 L409 368 L413 366 L416 365 L420 364 L425 363 L429 364 L433 365 L437 365 L440 366 L443 367 L447 367 L450 367 L454 367 L458 367 L462 367 L466 368 L470 369 L474 371 L477 373 L479 376 L481 379 L483 383 L483 386 L484 390 L484 393 L484 397 L484 400Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M466 400 L466 402 L466 404 L465 406 L464 408 L463 409 L462 411 L460 412 L459 413 L457 415 L455 416 L454 417 L453 419 L451 420 L449 422 L447 423 L445 425 L443 425 L440 426 L437 426 L435 425 L433 424 L431 422 L429 421 L427 419 L426 417 L424 416 L423 415 L422 413 L420 412 L418 411 L417 409 L416 408 L415 406 L414 404 L414 402 L414 400 L414 398 L414 396 L414 394 L415 392 L415 390 L416 388 L417 386 L418 384 L420 382 L422 381 L424 380 L426 379 L429 379 L431 379 L434 379 L436 380 L438 380 L440 380 L442 380 L444 380 L446 380 L449 379 L451 379 L454 380 L456 380 L458 381 L460 382 L462 384 L463 386 L464 388 L465 390 L465 392 L466 394 L466 396 L466 398 L466 400Z\" stroke-width=\"1\"/%3E%3C/svg%3E') 0 0/560px 560px repeat, #E6E0C8"
+    dark:
+      primary-text-color: "#D8D6BC"
+      secondary-text-color: "#8E9273"
+      text-primary-color: "#151909"
+      disabled-text-color: "#434A2E"
+      primary-color: "#A9B66A"
+      light-primary-color: "#2A3018"
+      dark-primary-color: "#B7C47A"
+      accent-color: "#D9B21E"
+      primary-background-color: "#0E120B"
+      secondary-background-color: "#1C2215"
+      card-background-color: "#151A10"
+      ha-card-background: "#151A10"
+      ha-card-border-color: "#2C331F"
+      divider-color: "#2C331F"
+      app-header-background-color: "#151A10"
+      app-header-text-color: "#D8D6BC"
+      app-header-selection-bar-color: "#A9B66A"
+      sidebar-background-color: "#151A10"
+      sidebar-text-color: "#8E9273"
+      sidebar-icon-color: "#8E9273"
+      sidebar-selected-text-color: "#A9B66A"
+      sidebar-selected-icon-color: "#A9B66A"
+      state-icon-color: "#8E9273"
+      state-icon-active-color: "#A9B66A"
+      state-active-color: "#A9B66A"
+      paper-item-icon-color: "#8E9273"
+      paper-item-icon-active-color: "#A9B66A"
+      switch-checked-color: "#A9B66A"
+      switch-checked-button-color: "#A9B66A"
+      switch-checked-track-color: "#2A3018"
+      switch-unchecked-button-color: "#8E9273"
+      switch-unchecked-track-color: "#434A2E"
+      paper-toggle-button-checked-button-color: "#A9B66A"
+      paper-toggle-button-checked-bar-color: "#A9B66A"
+      paper-slider-active-color: "#A9B66A"
+      paper-slider-knob-color: "#A9B66A"
+      error-color: "#B42318"
+      warning-color: "#FF8A4C"
+      success-color: "#8FC25A"
+      info-color: "#6FB0F0"
+      mdc-theme-primary: "#A9B66A"
+      mdc-theme-secondary: "#D9B21E"
+      mdc-theme-on-primary: "#151909"
+      mdc-theme-surface: "#151A10"
+      mdc-theme-on-surface: "#D8D6BC"
+      label-badge-background-color: "#151A10"
+      label-badge-text-color: "#D8D6BC"
+      label-badge-red: "#B42318"
+      label-badge-green: "#8FC25A"
+      label-badge-blue: "#6FB0F0"
+      label-badge-yellow: "#FF8A4C"
+      table-row-background-color: "#151A10"
+      table-row-alternative-background-color: "#1C2215"
+      code-editor-background-color: "#1C2215"
+      rgb-primary-color: "169, 182, 106"
+      rgb-accent-color: "217, 178, 30"
+      rgb-primary-text-color: "216, 214, 188"
+      rgb-card-background-color: "21, 26, 16"
+      ji-primary: "#A9B66A"
+      ji-on-primary: "#151909"
+      ji-primary-container: "#2A3018"
+      ji-on-primary-container: "#DDE5B0"
+      ji-accent: "#D9B21E"
+      ji-bg: "#0E120B"
+      ji-surface: "#151A10"
+      ji-on-surface: "#D8D6BC"
+      ji-surface-variant: "#1C2215"
+      ji-on-surface-variant: "#8E9273"
+      ji-outline: "#434A2E"
+      ji-outline-variant: "#2C331F"
+      ji-success: "#8FC25A"
+      ji-success-bg: "#13291E"
+      ji-warning: "#FF8A4C"
+      ji-warning-bg: "#3A2410"
+      ji-danger: "#B42318"
+      ji-danger-bg: "#3F1515"
+      ji-info: "#6FB0F0"
+      ji-info-bg: "#13263F"
+      ji-st-page: "radial-gradient(90% 80% at 50% 40%,#151B10,#0A0D08)"
+      ji-st-panel: "rgba(16,20,12,.92)"
+      ji-st-deep: "#2A3018"
+      ji-st-haz: "#D9B21E"
+      ji-st-grid: "rgba(130,180,150,.13)"
+      ji-st-contour: "rgba(150,180,110,.2)"
+      ji-st-banner: "#2F5A1A"
+      ji-st-on-banner: "#E3EED2"
+      lovelace-background: "linear-gradient(rgba(130,180,150,.13) 1px,transparent 1px) 0 0/96px 96px, linear-gradient(90deg,rgba(130,180,150,.13) 1px,transparent 1px) 0 0/96px 96px, url('data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"560\" height=\"560\" fill=\"none\" stroke=\"rgba%28150%2C180%2C110%2C.2%29\"%3E%3Cpath d=\"M278 170 L281 178 L282 185 L279 193 L275 200 L268 207 L260 212 L251 217 L242 222 L233 225 L224 229 L216 233 L207 236 L199 240 L190 243 L180 245 L170 246 L160 247 L150 247 L140 246 L130 245 L121 243 L111 241 L101 240 L91 238 L80 236 L70 234 L59 231 L49 227 L40 221 L33 215 L29 208 L27 200 L28 192 L30 184 L34 177 L38 170 L42 164 L45 158 L48 152 L49 146 L51 139 L52 132 L55 126 L58 119 L63 112 L70 107 L78 102 L87 98 L97 95 L108 92 L118 90 L129 89 L139 88 L150 87 L161 87 L172 87 L183 88 L193 91 L203 95 L211 100 L218 105 L224 111 L229 118 L233 124 L237 130 L241 135 L247 140 L253 145 L260 150 L267 156 L273 163 L278 170Z\" stroke-width=\"2\"/%3E%3Cpath d=\"M253 170 L254 176 L253 182 L250 188 L245 193 L239 198 L233 202 L226 206 L220 209 L214 213 L208 216 L202 219 L195 222 L188 225 L181 227 L174 228 L166 229 L158 229 L150 229 L142 229 L135 228 L127 227 L119 227 L111 226 L102 225 L93 224 L85 222 L77 219 L70 215 L64 210 L60 205 L58 199 L58 192 L59 186 L61 180 L64 175 L66 170 L67 165 L68 160 L69 155 L69 150 L70 145 L71 140 L73 134 L77 129 L82 124 L87 120 L94 117 L102 114 L109 112 L117 110 L125 108 L133 106 L141 105 L150 104 L159 104 L167 105 L175 107 L183 109 L190 113 L196 117 L201 122 L205 126 L209 131 L213 135 L217 139 L222 142 L228 146 L234 150 L240 154 L246 159 L250 164 L253 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M227 170 L227 174 L225 179 L222 183 L218 187 L214 190 L210 193 L206 196 L202 199 L198 202 L193 204 L189 207 L184 209 L179 211 L173 212 L167 213 L161 213 L156 214 L150 213 L144 213 L139 213 L133 213 L126 213 L120 213 L113 213 L106 212 L100 210 L95 207 L90 203 L87 199 L85 195 L85 190 L85 186 L86 181 L87 177 L88 174 L88 170 L88 166 L88 163 L87 159 L87 155 L88 151 L89 147 L92 143 L95 139 L99 136 L104 133 L109 131 L114 129 L120 127 L125 125 L131 123 L137 122 L144 121 L150 121 L156 121 L163 122 L169 124 L174 126 L179 129 L183 132 L186 136 L190 139 L193 141 L197 144 L201 146 L206 148 L211 151 L216 154 L221 157 L224 161 L227 166 L227 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M203 170 L202 173 L200 176 L198 179 L196 181 L193 183 L191 186 L188 188 L186 190 L183 192 L180 194 L177 196 L173 197 L170 198 L166 199 L162 199 L158 199 L154 200 L150 200 L146 200 L142 201 L138 201 L133 201 L128 201 L124 201 L119 199 L115 198 L112 195 L110 193 L108 190 L108 186 L107 183 L107 180 L108 178 L108 175 L107 172 L107 170 L106 167 L106 165 L105 162 L105 159 L106 156 L108 154 L110 151 L112 149 L115 147 L118 145 L122 143 L125 142 L129 140 L133 139 L137 137 L141 136 L146 136 L150 136 L154 137 L159 138 L162 139 L166 141 L169 143 L172 145 L174 147 L177 149 L180 150 L183 151 L187 153 L191 154 L194 156 L198 158 L200 161 L202 164 L203 167 L203 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M181 170 L180 172 L179 173 L178 175 L177 176 L176 178 L174 179 L173 181 L172 182 L170 183 L168 184 L166 185 L164 186 L162 187 L159 187 L157 187 L155 188 L152 188 L150 188 L148 189 L145 189 L142 189 L139 190 L137 189 L134 189 L131 188 L129 186 L128 185 L127 183 L126 181 L126 179 L126 178 L125 176 L125 174 L125 173 L124 172 L123 170 L123 168 L122 167 L122 165 L123 163 L123 162 L124 160 L126 159 L127 157 L129 156 L131 155 L133 154 L135 153 L137 152 L140 151 L142 150 L145 150 L147 150 L150 150 L153 150 L155 151 L157 152 L159 153 L161 154 L163 155 L164 156 L166 157 L169 158 L171 158 L173 159 L176 160 L178 161 L180 163 L181 165 L181 166 L181 168 L181 170Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M555 400 L552 408 L549 417 L545 424 L541 432 L538 439 L533 447 L529 454 L523 460 L516 466 L509 471 L500 474 L492 478 L483 480 L475 482 L466 485 L458 488 L449 491 L440 494 L430 497 L420 499 L409 500 L398 500 L388 497 L378 493 L370 486 L364 479 L359 470 L356 461 L353 452 L352 444 L350 436 L347 429 L345 422 L341 415 L338 408 L335 400 L333 392 L332 384 L333 375 L335 367 L338 359 L343 352 L348 345 L354 338 L360 331 L367 325 L374 319 L382 313 L390 308 L400 304 L409 301 L420 300 L430 301 L440 304 L449 307 L458 312 L466 317 L473 321 L481 325 L488 328 L496 331 L505 333 L515 336 L524 339 L534 343 L542 349 L549 356 L554 364 L557 373 L558 382 L557 391 L555 400Z\" stroke-width=\"2\"/%3E%3Cpath d=\"M527 400 L526 406 L524 413 L522 419 L519 425 L517 431 L513 437 L509 442 L504 447 L499 451 L492 454 L486 457 L480 459 L473 462 L467 464 L461 467 L454 470 L447 473 L440 476 L432 479 L424 480 L415 480 L407 479 L399 475 L393 471 L387 465 L383 459 L380 452 L377 445 L375 439 L373 433 L370 428 L367 423 L364 418 L361 412 L358 406 L356 400 L355 394 L355 387 L356 381 L358 374 L361 368 L365 362 L369 357 L373 351 L377 346 L382 340 L388 335 L394 331 L401 327 L408 325 L416 324 L425 324 L432 326 L440 328 L447 331 L453 334 L460 337 L466 339 L472 341 L479 342 L486 344 L493 345 L501 347 L509 350 L516 354 L521 359 L526 365 L528 372 L530 379 L530 386 L529 393 L527 400Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M504 400 L503 405 L502 409 L501 414 L499 419 L497 423 L494 427 L491 431 L487 434 L483 437 L478 439 L474 441 L469 444 L465 446 L461 449 L456 452 L451 454 L446 457 L440 459 L434 461 L428 461 L421 460 L416 458 L411 455 L406 451 L403 446 L400 441 L397 437 L395 433 L393 429 L390 425 L387 421 L384 417 L382 414 L379 409 L377 405 L376 400 L376 395 L377 390 L378 386 L379 381 L382 376 L384 372 L386 368 L389 363 L392 359 L396 355 L400 351 L405 348 L411 346 L417 345 L423 345 L429 346 L435 347 L440 349 L445 351 L450 353 L454 354 L459 354 L464 355 L470 355 L476 356 L482 357 L488 359 L493 362 L497 365 L501 370 L503 375 L504 380 L505 385 L505 390 L504 395 L504 400Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M484 400 L484 403 L483 407 L482 410 L481 413 L479 416 L477 418 L474 421 L472 423 L469 425 L466 427 L463 428 L460 430 L458 433 L455 435 L452 437 L448 439 L444 441 L440 442 L436 443 L431 442 L427 441 L424 439 L420 436 L418 433 L416 430 L413 427 L412 425 L409 422 L407 420 L405 417 L403 415 L401 412 L399 410 L397 407 L396 403 L396 400 L396 397 L396 393 L397 390 L398 387 L399 384 L401 380 L402 377 L404 374 L406 371 L409 368 L413 366 L416 365 L420 364 L425 363 L429 364 L433 365 L437 365 L440 366 L443 367 L447 367 L450 367 L454 367 L458 367 L462 367 L466 368 L470 369 L474 371 L477 373 L479 376 L481 379 L483 383 L483 386 L484 390 L484 393 L484 397 L484 400Z\" stroke-width=\"1\"/%3E%3Cpath d=\"M466 400 L466 402 L466 404 L465 406 L464 408 L463 409 L462 411 L460 412 L459 413 L457 415 L455 416 L454 417 L453 419 L451 420 L449 422 L447 423 L445 425 L443 425 L440 426 L437 426 L435 425 L433 424 L431 422 L429 421 L427 419 L426 417 L424 416 L423 415 L422 413 L420 412 L418 411 L417 409 L416 408 L415 406 L414 404 L414 402 L414 400 L414 398 L414 396 L414 394 L415 392 L415 390 L416 388 L417 386 L418 384 L420 382 L422 381 L424 380 L426 379 L429 379 L431 379 L434 379 L436 380 L438 380 L440 380 L442 380 L444 380 L446 380 L449 379 L451 379 L454 380 L456 380 L458 381 L460 382 L462 384 L463 386 L464 388 L465 390 L465 392 L466 394 L466 396 L466 398 L466 400Z\" stroke-width=\"1\"/%3E%3C/svg%3E') 0 0/560px 560px repeat, radial-gradient(90% 80% at 50% 40%,#151B10,#0A0D08)"
+
+# JI Liquid HUD — Style: kiosk, radial blue field, waves, HUD corner brackets.
+"JI Liquid HUD":
+  # typefaces (registered by ji-font.js via frontend.extra_module_url; falls back if absent)
+  ji-font-sans: "'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+  ji-font-mono: "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
+  ji-font-heading: "'Space Grotesk','Manrope',sans-serif"
+  ha-font-family-body: var(--ji-font-sans)
+  ha-font-family-heading: var(--ji-font-heading)
+  ha-font-family-longform: var(--ji-font-sans)
+  primary-font-family: var(--ji-font-sans)
+  paper-font-common-base_-_font-family: var(--ji-font-sans)
+  code-font-family: var(--ji-font-mono)
+  mdc-typography-body1-font-family: var(--ji-font-sans)
+  mdc-typography-body2-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle1-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle2-font-family: var(--ji-font-sans)
+  mdc-typography-caption-font-family: var(--ji-font-sans)
+  mdc-typography-button-font-family: var(--ji-font-sans)
+  mdc-typography-headline6-font-family: var(--ji-font-sans)
+  mdc-typography-overline-font-family: var(--ji-font-sans)
+  # JI radii (buttons 0px, cards 20px)
+  ha-card-border-radius: "20px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "20px"
+  mdc-shape-large: "20px"
+  ha-card-border-width: "1px"
+  button-card-border-radius: "0px"
+  card-mod-theme: "JI Liquid HUD"
+  card-mod-card: |
+    ha-card {
+      position: relative;
+      border: 1px solid var(--ji-outline);
+      background:
+        linear-gradient(var(--ji-primary), var(--ji-primary)) 10px 10px / 14px 1.5px no-repeat,
+        linear-gradient(var(--ji-primary), var(--ji-primary)) 10px 10px / 1.5px 14px no-repeat,
+        linear-gradient(var(--ji-primary), var(--ji-primary)) calc(100% - 10px) calc(100% - 10px) / 14px 1.5px no-repeat,
+        linear-gradient(var(--ji-primary), var(--ji-primary)) calc(100% - 10px) calc(100% - 10px) / 1.5px 14px no-repeat,
+        var(--ji-st-panel);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  modes:
+    light:
+      primary-text-color: "#0B1D3A"
+      secondary-text-color: "#4A5A78"
+      text-primary-color: "#FFFFFF"
+      disabled-text-color: "#C5D4EE"
+      primary-color: "#1557C0"
+      light-primary-color: "#DCE8FB"
+      dark-primary-color: "#0F47A3"
+      accent-color: "#189CE4"
+      primary-background-color: "#F3F7FD"
+      secondary-background-color: "#EAF1FC"
+      card-background-color: "#FFFFFF"
+      ha-card-background: "#FFFFFF"
+      ha-card-border-color: "#DCE6F6"
+      divider-color: "#DCE6F6"
+      app-header-background-color: "#FFFFFF"
+      app-header-text-color: "#0B1D3A"
+      app-header-selection-bar-color: "#1557C0"
+      sidebar-background-color: "#FFFFFF"
+      sidebar-text-color: "#4A5A78"
+      sidebar-icon-color: "#4A5A78"
+      sidebar-selected-text-color: "#1557C0"
+      sidebar-selected-icon-color: "#1557C0"
+      state-icon-color: "#4A5A78"
+      state-icon-active-color: "#1557C0"
+      state-active-color: "#1557C0"
+      paper-item-icon-color: "#4A5A78"
+      paper-item-icon-active-color: "#1557C0"
+      switch-checked-color: "#1557C0"
+      switch-checked-button-color: "#1557C0"
+      switch-checked-track-color: "#DCE8FB"
+      switch-unchecked-button-color: "#4A5A78"
+      switch-unchecked-track-color: "#C5D4EE"
+      paper-toggle-button-checked-button-color: "#1557C0"
+      paper-toggle-button-checked-bar-color: "#1557C0"
+      paper-slider-active-color: "#1557C0"
+      paper-slider-knob-color: "#1557C0"
+      error-color: "#B42318"
+      warning-color: "#8A3B05"
+      success-color: "#137547"
+      info-color: "#1550A8"
+      mdc-theme-primary: "#1557C0"
+      mdc-theme-secondary: "#189CE4"
+      mdc-theme-on-primary: "#FFFFFF"
+      mdc-theme-surface: "#FFFFFF"
+      mdc-theme-on-surface: "#0B1D3A"
+      label-badge-background-color: "#FFFFFF"
+      label-badge-text-color: "#0B1D3A"
+      label-badge-red: "#B42318"
+      label-badge-green: "#137547"
+      label-badge-blue: "#1550A8"
+      label-badge-yellow: "#8A3B05"
+      table-row-background-color: "#FFFFFF"
+      table-row-alternative-background-color: "#EAF1FC"
+      code-editor-background-color: "#EAF1FC"
+      rgb-primary-color: "21, 87, 192"
+      rgb-accent-color: "24, 156, 228"
+      rgb-primary-text-color: "11, 29, 58"
+      rgb-card-background-color: "255, 255, 255"
+      ji-primary: "#1557C0"
+      ji-on-primary: "#FFFFFF"
+      ji-primary-container: "#DCE8FB"
+      ji-on-primary-container: "#0C3C87"
+      ji-accent: "#189CE4"
+      ji-bg: "#F3F7FD"
+      ji-surface: "#FFFFFF"
+      ji-on-surface: "#0B1D3A"
+      ji-surface-variant: "#EAF1FC"
+      ji-on-surface-variant: "#4A5A78"
+      ji-outline: "#C5D4EE"
+      ji-outline-variant: "#DCE6F6"
+      ji-success: "#137547"
+      ji-success-bg: "#E6F4EC"
+      ji-warning: "#8A3B05"
+      ji-warning-bg: "#FDEBD8"
+      ji-danger: "#B42318"
+      ji-danger-bg: "#FDE2E2"
+      ji-info: "#1550A8"
+      ji-info-bg: "#E8F0FD"
+      ji-st-page: "radial-gradient(ellipse at 0% 0%,#D3E2FA,#F3F7FD 60%,#F9FBFE)"
+      ji-st-panel: "rgba(255,255,255,.6)"
+      ji-st-ring: "#189CE4"
+      ji-st-glow: "transparent"
+      lovelace-background: "url('data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"300\" fill=\"none\" stroke=\"%23189CE4\" stroke-width=\"1.4\" opacity=\".55\"%3E%3Cpath d=\"M0 90.0 L10 95.8 L20 101.4 L30 106.5 L40 110.8 L50 114.2 L60 116.6 L70 117.8 L80 117.8 L90 116.6 L100 114.2 L110 110.8 L120 106.5 L130 101.4 L140 95.8 L150 90.0 L160 84.2 L170 78.6 L180 73.5 L190 69.2 L200 65.8 L210 63.4 L220 62.2 L230 62.2 L240 63.4 L250 65.8 L260 69.2 L270 73.5 L280 78.6 L290 84.2 L300 90.0 L310 95.8 L320 101.4 L330 106.5 L340 110.8 L350 114.2 L360 116.6 L370 117.8 L380 117.8 L390 116.6 L400 114.2 L410 110.8 L420 106.5 L430 101.4 L440 95.8 L450 90.0 L460 84.2 L470 78.6 L480 73.5 L490 69.2 L500 65.8 L510 63.4 L520 62.2 L530 62.2 L540 63.4 L550 65.8 L560 69.2 L570 73.5 L580 78.6 L590 84.2 L600 90.0\"/%3E%3Cpath d=\"M0 188.5 L10 189.9 L20 189.6 L30 187.5 L40 183.7 L50 178.5 L60 172.1 L70 164.7 L80 156.6 L90 148.3 L100 140.0 L110 132.2 L120 125.1 L130 119.1 L140 114.5 L150 111.5 L160 110.1 L170 110.4 L180 112.5 L190 116.3 L200 121.5 L210 127.9 L220 135.3 L230 143.4 L240 151.7 L250 160.0 L260 167.8 L270 174.9 L280 180.9 L290 185.5 L300 188.5 L310 189.9 L320 189.6 L330 187.5 L340 183.7 L350 178.5 L360 172.1 L370 164.7 L380 156.6 L390 148.3 L400 140.0 L410 132.2 L420 125.1 L430 119.1 L440 114.5 L450 111.5 L460 110.1 L470 110.4 L480 112.5 L490 116.3 L500 121.5 L510 127.9 L520 135.3 L530 143.4 L540 151.7 L550 160.0 L560 167.8 L570 174.9 L580 180.9 L590 185.5 L600 188.5\"/%3E%3Cpath d=\"M0 222.4 L10 220.2 L20 217.8 L30 215.4 L40 212.9 L50 210.4 L60 207.9 L70 205.4 L80 203.0 L90 200.6 L100 198.4 L110 196.2 L120 194.3 L130 192.5 L140 190.8 L150 189.4 L160 188.3 L170 187.3 L180 186.6 L190 186.2 L200 186.0 L210 186.1 L220 186.4 L230 187.0 L240 187.9 L250 189.0 L260 190.3 L270 191.9 L280 193.6 L290 195.5 L300 197.6 L310 199.8 L320 202.2 L330 204.6 L340 207.1 L350 209.6 L360 212.1 L370 214.6 L380 217.0 L390 219.4 L400 221.6 L410 223.8 L420 225.7 L430 227.5 L440 229.2 L450 230.6 L460 231.7 L470 232.7 L480 233.4 L490 233.8 L500 234.0 L510 233.9 L520 233.6 L530 233.0 L540 232.1 L550 231.0 L560 229.7 L570 228.1 L580 226.4 L590 224.5 L600 222.4\"/%3E%3C/svg%3E') 0 30vh/600px 46vh repeat-x, radial-gradient(ellipse at 0% 0%,#D3E2FA,#F3F7FD 60%,#F9FBFE)"
+    dark:
+      primary-text-color: "#EEF4FF"
+      secondary-text-color: "#A9B8D2"
+      text-primary-color: "#071F47"
+      disabled-text-color: "#24324D"
+      primary-color: "#5FB3F0"
+      light-primary-color: "#0F2A55"
+      dark-primary-color: "#8EC1FF"
+      accent-color: "#189CE4"
+      primary-background-color: "#060B18"
+      secondary-background-color: "#13203A"
+      card-background-color: "#0D1628"
+      ha-card-background: "#0D1628"
+      ha-card-border-color: "#1A2740"
+      divider-color: "#1A2740"
+      app-header-background-color: "#0D1628"
+      app-header-text-color: "#EEF4FF"
+      app-header-selection-bar-color: "#5FB3F0"
+      sidebar-background-color: "#0D1628"
+      sidebar-text-color: "#A9B8D2"
+      sidebar-icon-color: "#A9B8D2"
+      sidebar-selected-text-color: "#5FB3F0"
+      sidebar-selected-icon-color: "#5FB3F0"
+      state-icon-color: "#A9B8D2"
+      state-icon-active-color: "#5FB3F0"
+      state-active-color: "#5FB3F0"
+      paper-item-icon-color: "#A9B8D2"
+      paper-item-icon-active-color: "#5FB3F0"
+      switch-checked-color: "#5FB3F0"
+      switch-checked-button-color: "#5FB3F0"
+      switch-checked-track-color: "#0F2A55"
+      switch-unchecked-button-color: "#A9B8D2"
+      switch-unchecked-track-color: "#24324D"
+      paper-toggle-button-checked-button-color: "#5FB3F0"
+      paper-toggle-button-checked-bar-color: "#5FB3F0"
+      paper-slider-active-color: "#5FB3F0"
+      paper-slider-knob-color: "#5FB3F0"
+      error-color: "#C5221A"
+      warning-color: "#FFB870"
+      success-color: "#45C98A"
+      info-color: "#8EC1FF"
+      mdc-theme-primary: "#5FB3F0"
+      mdc-theme-secondary: "#189CE4"
+      mdc-theme-on-primary: "#071F47"
+      mdc-theme-surface: "#0D1628"
+      mdc-theme-on-surface: "#EEF4FF"
+      label-badge-background-color: "#0D1628"
+      label-badge-text-color: "#EEF4FF"
+      label-badge-red: "#C5221A"
+      label-badge-green: "#45C98A"
+      label-badge-blue: "#8EC1FF"
+      label-badge-yellow: "#FFB870"
+      table-row-background-color: "#0D1628"
+      table-row-alternative-background-color: "#13203A"
+      code-editor-background-color: "#13203A"
+      rgb-primary-color: "95, 179, 240"
+      rgb-accent-color: "24, 156, 228"
+      rgb-primary-text-color: "238, 244, 255"
+      rgb-card-background-color: "13, 22, 40"
+      ji-primary: "#5FB3F0"
+      ji-on-primary: "#071F47"
+      ji-primary-container: "#0F2A55"
+      ji-on-primary-container: "#CFE4FB"
+      ji-accent: "#189CE4"
+      ji-bg: "#060B18"
+      ji-surface: "#0D1628"
+      ji-on-surface: "#EEF4FF"
+      ji-surface-variant: "#13203A"
+      ji-on-surface-variant: "#A9B8D2"
+      ji-outline: "#24324D"
+      ji-outline-variant: "#1A2740"
+      ji-success: "#45C98A"
+      ji-success-bg: "#13291E"
+      ji-warning: "#FFB870"
+      ji-warning-bg: "#3A2410"
+      ji-danger: "#C5221A"
+      ji-danger-bg: "#3F1515"
+      ji-info: "#8EC1FF"
+      ji-info-bg: "#13263F"
+      ji-st-page: "radial-gradient(ellipse at 0% 0%,#0C3C87,#060B18 55%,#03060D)"
+      ji-st-panel: "rgba(255,255,255,.05)"
+      ji-st-ring: "#4FE0E6"
+      ji-st-glow: "rgba(95,179,240,.45)"
+      lovelace-background: "url('data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"300\" fill=\"none\" stroke=\"%23189CE4\" stroke-width=\"1.4\" opacity=\".55\"%3E%3Cpath d=\"M0 90.0 L10 95.8 L20 101.4 L30 106.5 L40 110.8 L50 114.2 L60 116.6 L70 117.8 L80 117.8 L90 116.6 L100 114.2 L110 110.8 L120 106.5 L130 101.4 L140 95.8 L150 90.0 L160 84.2 L170 78.6 L180 73.5 L190 69.2 L200 65.8 L210 63.4 L220 62.2 L230 62.2 L240 63.4 L250 65.8 L260 69.2 L270 73.5 L280 78.6 L290 84.2 L300 90.0 L310 95.8 L320 101.4 L330 106.5 L340 110.8 L350 114.2 L360 116.6 L370 117.8 L380 117.8 L390 116.6 L400 114.2 L410 110.8 L420 106.5 L430 101.4 L440 95.8 L450 90.0 L460 84.2 L470 78.6 L480 73.5 L490 69.2 L500 65.8 L510 63.4 L520 62.2 L530 62.2 L540 63.4 L550 65.8 L560 69.2 L570 73.5 L580 78.6 L590 84.2 L600 90.0\"/%3E%3Cpath d=\"M0 188.5 L10 189.9 L20 189.6 L30 187.5 L40 183.7 L50 178.5 L60 172.1 L70 164.7 L80 156.6 L90 148.3 L100 140.0 L110 132.2 L120 125.1 L130 119.1 L140 114.5 L150 111.5 L160 110.1 L170 110.4 L180 112.5 L190 116.3 L200 121.5 L210 127.9 L220 135.3 L230 143.4 L240 151.7 L250 160.0 L260 167.8 L270 174.9 L280 180.9 L290 185.5 L300 188.5 L310 189.9 L320 189.6 L330 187.5 L340 183.7 L350 178.5 L360 172.1 L370 164.7 L380 156.6 L390 148.3 L400 140.0 L410 132.2 L420 125.1 L430 119.1 L440 114.5 L450 111.5 L460 110.1 L470 110.4 L480 112.5 L490 116.3 L500 121.5 L510 127.9 L520 135.3 L530 143.4 L540 151.7 L550 160.0 L560 167.8 L570 174.9 L580 180.9 L590 185.5 L600 188.5\"/%3E%3Cpath d=\"M0 222.4 L10 220.2 L20 217.8 L30 215.4 L40 212.9 L50 210.4 L60 207.9 L70 205.4 L80 203.0 L90 200.6 L100 198.4 L110 196.2 L120 194.3 L130 192.5 L140 190.8 L150 189.4 L160 188.3 L170 187.3 L180 186.6 L190 186.2 L200 186.0 L210 186.1 L220 186.4 L230 187.0 L240 187.9 L250 189.0 L260 190.3 L270 191.9 L280 193.6 L290 195.5 L300 197.6 L310 199.8 L320 202.2 L330 204.6 L340 207.1 L350 209.6 L360 212.1 L370 214.6 L380 217.0 L390 219.4 L400 221.6 L410 223.8 L420 225.7 L430 227.5 L440 229.2 L450 230.6 L460 231.7 L470 232.7 L480 233.4 L490 233.8 L500 234.0 L510 233.9 L520 233.6 L530 233.0 L540 232.1 L550 231.0 L560 229.7 L570 228.1 L580 226.4 L590 224.5 L600 222.4\"/%3E%3C/svg%3E') 0 30vh/600px 46vh repeat-x, radial-gradient(ellipse at 0% 0%,#0C3C87,#060B18 55%,#03060D)"
+
+# JI Instrument — Style: device panel, mm grid, screws, edge VU scale.
+"JI Instrument":
+  # typefaces (registered by ji-font.js via frontend.extra_module_url; falls back if absent)
+  ji-font-sans: "'Space Grotesk',-apple-system,'Segoe UI',Arial,sans-serif"
+  ji-font-mono: "'Space Mono',ui-monospace,Menlo,Consolas,monospace"
+  ji-font-heading: "'Space Grotesk',sans-serif"
+  ha-font-family-body: var(--ji-font-sans)
+  ha-font-family-heading: var(--ji-font-heading)
+  ha-font-family-longform: var(--ji-font-sans)
+  primary-font-family: var(--ji-font-sans)
+  paper-font-common-base_-_font-family: var(--ji-font-sans)
+  code-font-family: var(--ji-font-mono)
+  mdc-typography-body1-font-family: var(--ji-font-sans)
+  mdc-typography-body2-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle1-font-family: var(--ji-font-sans)
+  mdc-typography-subtitle2-font-family: var(--ji-font-sans)
+  mdc-typography-caption-font-family: var(--ji-font-sans)
+  mdc-typography-button-font-family: var(--ji-font-sans)
+  mdc-typography-headline6-font-family: var(--ji-font-sans)
+  mdc-typography-overline-font-family: var(--ji-font-sans)
+  # JI radii (buttons 6px, cards 10px)
+  ha-card-border-radius: "10px"
+  mdc-shape-small: "6px"
+  mdc-shape-medium: "10px"
+  mdc-shape-large: "10px"
+  ha-card-border-width: "1px"
+  button-card-border-radius: "6px"
+  card-mod-theme: "JI Instrument"
+  card-mod-card: |
+    ha-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--ji-outline);
+      padding-bottom: 14px;
+      box-sizing: border-box;
+      background:
+        radial-gradient(circle at 9px 9px, var(--ji-outline) 2.5px, transparent 3px),
+        radial-gradient(circle at calc(100% - 9px) 9px, var(--ji-outline) 2.5px, transparent 3px),
+        radial-gradient(circle at 9px calc(100% - 9px), var(--ji-outline) 2.5px, transparent 3px),
+        radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--ji-outline) 2.5px, transparent 3px),
+        var(--ji-st-vu) 20px calc(100% - 4px) / calc(100% - 40px) 10px no-repeat,
+        var(--ji-st-panel);
+    }
+    ha-card::before {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: calc(20px - 3.5px + (100% - 40px) * .02);
+      width: 7px;
+      height: 10px;
+      z-index: 1;
+      pointer-events: none;
+      background: var(--ji-primary);
+      clip-path: polygon(0 0, 100% 0, 57% 45%, 57% 100%, 43% 100%, 43% 45%);
+      transition: left .32s cubic-bezier(.3, 1.25, .6, 1);
+    }
+    ha-card:hover::before, ha-card:focus-within::before {
+      left: calc(20px - 3.5px + (100% - 40px) * .74);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card::before { transition: none; }
+    }
+    :host(hui-heading-card) ha-card::before { display: none; }
+  modes:
+    light:
+      primary-text-color: "#111111"
+      secondary-text-color: "#55554F"
+      text-primary-color: "#111111"
+      disabled-text-color: "#B5B5AF"
+      primary-color: "#FF5000"
+      light-primary-color: "#FFE0CF"
+      dark-primary-color: "#A63600"
+      accent-color: "#FF5000"
+      primary-background-color: "#D8D8D4"
+      secondary-background-color: "#E3E3DF"
+      card-background-color: "#EFEFEB"
+      ha-card-background: "#EFEFEB"
+      ha-card-border-color: "#CACAC4"
+      divider-color: "#CACAC4"
+      app-header-background-color: "#EFEFEB"
+      app-header-text-color: "#111111"
+      app-header-selection-bar-color: "#FF5000"
+      sidebar-background-color: "#EFEFEB"
+      sidebar-text-color: "#55554F"
+      sidebar-icon-color: "#55554F"
+      sidebar-selected-text-color: "#FF5000"
+      sidebar-selected-icon-color: "#FF5000"
+      state-icon-color: "#55554F"
+      state-icon-active-color: "#FF5000"
+      state-active-color: "#FF5000"
+      paper-item-icon-color: "#55554F"
+      paper-item-icon-active-color: "#FF5000"
+      switch-checked-color: "#FF5000"
+      switch-checked-button-color: "#FF5000"
+      switch-checked-track-color: "#FFE0CF"
+      switch-unchecked-button-color: "#55554F"
+      switch-unchecked-track-color: "#B5B5AF"
+      paper-toggle-button-checked-button-color: "#FF5000"
+      paper-toggle-button-checked-bar-color: "#FF5000"
+      paper-slider-active-color: "#FF5000"
+      paper-slider-knob-color: "#FF5000"
+      error-color: "#C20F1B"
+      warning-color: "#8A3B05"
+      success-color: "#0E7F3E"
+      info-color: "#1756C2"
+      mdc-theme-primary: "#FF5000"
+      mdc-theme-secondary: "#FF5000"
+      mdc-theme-on-primary: "#111111"
+      mdc-theme-surface: "#EFEFEB"
+      mdc-theme-on-surface: "#111111"
+      label-badge-background-color: "#EFEFEB"
+      label-badge-text-color: "#111111"
+      label-badge-red: "#C20F1B"
+      label-badge-green: "#0E7F3E"
+      label-badge-blue: "#1756C2"
+      label-badge-yellow: "#8A3B05"
+      table-row-background-color: "#EFEFEB"
+      table-row-alternative-background-color: "#E3E3DF"
+      code-editor-background-color: "#E3E3DF"
+      rgb-primary-color: "255, 80, 0"
+      rgb-accent-color: "255, 80, 0"
+      rgb-primary-text-color: "17, 17, 17"
+      rgb-card-background-color: "239, 239, 235"
+      ji-primary: "#FF5000"
+      ji-on-primary: "#111111"
+      ji-primary-container: "#FFE0CF"
+      ji-on-primary-container: "#6B2200"
+      ji-accent: "#FF5000"
+      ji-bg: "#D8D8D4"
+      ji-surface: "#EFEFEB"
+      ji-on-surface: "#111111"
+      ji-surface-variant: "#E3E3DF"
+      ji-on-surface-variant: "#55554F"
+      ji-outline: "#B5B5AF"
+      ji-outline-variant: "#CACAC4"
+      ji-success: "#0E7F3E"
+      ji-success-bg: "#DDF2E4"
+      ji-warning: "#8A3B05"
+      ji-warning-bg: "#FDEBD8"
+      ji-danger: "#C20F1B"
+      ji-danger-bg: "#FADCDD"
+      ji-info: "#1756C2"
+      ji-info-bg: "#DDE8FB"
+      ji-st-knob-1: "#1F6FEB"
+      ji-st-knob-2: "#FF5000"
+      ji-st-knob-3: "#12A150"
+      ji-st-page: "#D8D8D4"
+      ji-st-panel: "#EFEFEB"
+      ji-st-grid: "rgba(17,17,17,.05)"
+      ji-st-grid2: "rgba(17,17,17,.09)"
+      ji-st-key: "#F7F7F4"
+      ji-st-keyedge: "#9E9E98"
+      ji-st-meter: "#111111"
+      ji-st-low: "#D4111E"
+      lovelace-background: "linear-gradient(rgba(17,17,17,.09) 1px,transparent 1px) 0 0/40px 40px, linear-gradient(90deg,rgba(17,17,17,.09) 1px,transparent 1px) 0 0/40px 40px, linear-gradient(rgba(17,17,17,.05) 1px,transparent 1px) 0 0/8px 8px, linear-gradient(90deg,rgba(17,17,17,.05) 1px,transparent 1px) 0 0/8px 8px, #D8D8D4"
+      ji-st-vu: "url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 10%22 preserveAspectRatio=%22none%22%3E%3Cg vector-effect=%22non-scaling-stroke%22 fill=%22none%22%3E%3Cline x1=%220%22 y1=%229%22 x2=%2268.6%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2268.6%22 y1=%229%22 x2=%22100%22 y2=%229%22 stroke=%22%23FF5000%22 stroke-width=%222%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%220.0%22 y1=%224%22 x2=%220.0%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2216.5%22 y1=%224%22 x2=%2216.5%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2226.4%22 y1=%226%22 x2=%2226.4%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2235.2%22 y1=%226%22 x2=%2235.2%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2246.3%22 y1=%226%22 x2=%2246.3%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2252.9%22 y1=%226%22 x2=%2252.9%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2260.3%22 y1=%226%22 x2=%2260.3%22 y2=%229%22 stroke=%22%23111111%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2268.6%22 y1=%224%22 x2=%2268.6%22 y2=%229%22 stroke=%22%23FF5000%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2277.9%22 y1=%226%22 x2=%2277.9%22 y2=%229%22 stroke=%22%23FF5000%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2288.3%22 y1=%226%22 x2=%2288.3%22 y2=%229%22 stroke=%22%23FF5000%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%22100.0%22 y1=%224%22 x2=%22100.0%22 y2=%229%22 stroke=%22%23FF5000%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/g%3E%3C/svg%3E\")"
+    dark:
+      primary-text-color: "#EDEDEA"
+      secondary-text-color: "#9C9C98"
+      text-primary-color: "#111111"
+      disabled-text-color: "#3A3A38"
+      primary-color: "#FF5A1A"
+      light-primary-color: "#3A2216"
+      dark-primary-color: "#FF8A57"
+      accent-color: "#FF5A1A"
+      primary-background-color: "#1A1A19"
+      secondary-background-color: "#2E2E2D"
+      card-background-color: "#252524"
+      ha-card-background: "#252524"
+      ha-card-border-color: "#313130"
+      divider-color: "#313130"
+      app-header-background-color: "#252524"
+      app-header-text-color: "#EDEDEA"
+      app-header-selection-bar-color: "#FF5A1A"
+      sidebar-background-color: "#252524"
+      sidebar-text-color: "#9C9C98"
+      sidebar-icon-color: "#9C9C98"
+      sidebar-selected-text-color: "#FF5A1A"
+      sidebar-selected-icon-color: "#FF5A1A"
+      state-icon-color: "#9C9C98"
+      state-icon-active-color: "#FF5A1A"
+      state-active-color: "#FF5A1A"
+      paper-item-icon-color: "#9C9C98"
+      paper-item-icon-active-color: "#FF5A1A"
+      switch-checked-color: "#FF5A1A"
+      switch-checked-button-color: "#FF5A1A"
+      switch-checked-track-color: "#3A2216"
+      switch-unchecked-button-color: "#9C9C98"
+      switch-unchecked-track-color: "#3A3A38"
+      paper-toggle-button-checked-button-color: "#FF5A1A"
+      paper-toggle-button-checked-bar-color: "#FF5A1A"
+      paper-slider-active-color: "#FF5A1A"
+      paper-slider-knob-color: "#FF5A1A"
+      error-color: "#C20F1B"
+      warning-color: "#FFB870"
+      success-color: "#2BD47A"
+      info-color: "#8EC1FF"
+      mdc-theme-primary: "#FF5A1A"
+      mdc-theme-secondary: "#FF5A1A"
+      mdc-theme-on-primary: "#111111"
+      mdc-theme-surface: "#252524"
+      mdc-theme-on-surface: "#EDEDEA"
+      label-badge-background-color: "#252524"
+      label-badge-text-color: "#EDEDEA"
+      label-badge-red: "#C20F1B"
+      label-badge-green: "#2BD47A"
+      label-badge-blue: "#8EC1FF"
+      label-badge-yellow: "#FFB870"
+      table-row-background-color: "#252524"
+      table-row-alternative-background-color: "#2E2E2D"
+      code-editor-background-color: "#2E2E2D"
+      rgb-primary-color: "255, 90, 26"
+      rgb-accent-color: "255, 90, 26"
+      rgb-primary-text-color: "237, 237, 234"
+      rgb-card-background-color: "37, 37, 36"
+      ji-primary: "#FF5A1A"
+      ji-on-primary: "#111111"
+      ji-primary-container: "#3A2216"
+      ji-on-primary-container: "#FFD3BF"
+      ji-accent: "#FF5A1A"
+      ji-bg: "#1A1A19"
+      ji-surface: "#252524"
+      ji-on-surface: "#EDEDEA"
+      ji-surface-variant: "#2E2E2D"
+      ji-on-surface-variant: "#9C9C98"
+      ji-outline: "#3A3A38"
+      ji-outline-variant: "#313130"
+      ji-success: "#2BD47A"
+      ji-success-bg: "#13291E"
+      ji-warning: "#FFB870"
+      ji-warning-bg: "#3A2410"
+      ji-danger: "#C20F1B"
+      ji-danger-bg: "#3F1515"
+      ji-info: "#8EC1FF"
+      ji-info-bg: "#13263F"
+      ji-st-knob-1: "#1F6FEB"
+      ji-st-knob-2: "#FF5000"
+      ji-st-knob-3: "#12A150"
+      ji-st-page: "#1A1A19"
+      ji-st-panel: "#252524"
+      ji-st-grid: "rgba(237,237,234,.035)"
+      ji-st-grid2: "rgba(237,237,234,.07)"
+      ji-st-key: "#2E2E2D"
+      ji-st-keyedge: "#0B0B0B"
+      ji-st-meter: "#EDEDEA"
+      ji-st-low: "#FF4D5A"
+      lovelace-background: "linear-gradient(rgba(237,237,234,.07) 1px,transparent 1px) 0 0/40px 40px, linear-gradient(90deg,rgba(237,237,234,.07) 1px,transparent 1px) 0 0/40px 40px, linear-gradient(rgba(237,237,234,.035) 1px,transparent 1px) 0 0/8px 8px, linear-gradient(90deg,rgba(237,237,234,.035) 1px,transparent 1px) 0 0/8px 8px, #1A1A19"
+      ji-st-vu: "url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 10%22 preserveAspectRatio=%22none%22%3E%3Cg vector-effect=%22non-scaling-stroke%22 fill=%22none%22%3E%3Cline x1=%220%22 y1=%229%22 x2=%2268.6%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2268.6%22 y1=%229%22 x2=%22100%22 y2=%229%22 stroke=%22%23FF5A1A%22 stroke-width=%222%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%220.0%22 y1=%224%22 x2=%220.0%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2216.5%22 y1=%224%22 x2=%2216.5%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2226.4%22 y1=%226%22 x2=%2226.4%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2235.2%22 y1=%226%22 x2=%2235.2%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2246.3%22 y1=%226%22 x2=%2246.3%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2252.9%22 y1=%226%22 x2=%2252.9%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2260.3%22 y1=%226%22 x2=%2260.3%22 y2=%229%22 stroke=%22%23EDEDEA%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2268.6%22 y1=%224%22 x2=%2268.6%22 y2=%229%22 stroke=%22%23FF5A1A%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2277.9%22 y1=%226%22 x2=%2277.9%22 y2=%229%22 stroke=%22%23FF5A1A%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%2288.3%22 y1=%226%22 x2=%2288.3%22 y2=%229%22 stroke=%22%23FF5A1A%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3Cline x1=%22100.0%22 y1=%224%22 x2=%22100.0%22 y2=%229%22 stroke=%22%23FF5A1A%22 stroke-opacity=%22.55%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/g%3E%3C/svg%3E\")"

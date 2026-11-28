@@ -198,59 +198,73 @@ MDC_FONT_KEYS = [
     "mdc-typography-headline6-font-family", "mdc-typography-overline-font-family",
 ]
 
+CARD_MOD_TICK = """
+ha-card {
+  position: relative;
+  border: 1px solid var(--ha-card-border-color);
+}
+ha-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 3px;
+  height: 20px;
+  border-radius: 0 2px 2px 0;
+  background: var(--ji-primary, var(--primary-color));
+  z-index: 1;
+  pointer-events: none;
+}
+"""
+
 def q(v):
     """Quote a YAML scalar value."""
     return '"' + v.replace('"', '\\"') + '"'
 
-def emit_theme(name, slug, desc):
-    light, dark = theme_modes(slug)
+def emit_theme(name, slug, desc, style=None):
+    light, dark = style["modes"] if style else theme_modes(slug)
+    sans = style["sans"] if style else SANS
+    mono = style["mono"] if style else MONO
+    heading = style["heading"] if style else None
+    rc = style["rc"] if style else {"card": "8px", "btn": "5px"}
     L = []
     L.append(f'# {name} — {desc}')
     L.append(f'"{name}":')
     # ---- shared (mode-independent): fonts, radii, card look, card-mod tick ----
     L.append('  # typefaces (registered by ji-font.js via frontend.extra_module_url; falls back if absent)')
-    L.append(f'  ji-font-sans: {q(SANS)}')
-    L.append(f'  ji-font-mono: {q(MONO)}')
+    L.append(f'  ji-font-sans: {q(sans)}')
+    L.append(f'  ji-font-mono: {q(mono)}')
+    if heading:
+        L.append(f'  ji-font-heading: {q(heading)}')
     L.append('  ha-font-family-body: var(--ji-font-sans)')
-    L.append('  ha-font-family-heading: var(--ji-font-sans)')
+    L.append('  ha-font-family-heading: ' + ('var(--ji-font-heading)' if heading else 'var(--ji-font-sans)'))
     L.append('  ha-font-family-longform: var(--ji-font-sans)')
     L.append('  primary-font-family: var(--ji-font-sans)')
     L.append('  paper-font-common-base_-_font-family: var(--ji-font-sans)')
     L.append('  code-font-family: var(--ji-font-mono)')
     for k in MDC_FONT_KEYS:
         L.append(f'  {k}: var(--ji-font-sans)')
-    L.append('  # tight JI radii (buttons/chips 5, cards 8)')
-    L.append('  ha-card-border-radius: "8px"')
-    L.append('  mdc-shape-small: "5px"')
-    L.append('  mdc-shape-medium: "8px"')
-    L.append('  mdc-shape-large: "8px"')
+    L.append(f'  # JI radii (buttons {rc["btn"]}, cards {rc["card"]})')
+    L.append(f'  ha-card-border-radius: "{rc["card"]}"')
+    L.append(f'  mdc-shape-small: "{rc["btn"]}"')
+    L.append(f'  mdc-shape-medium: "{rc["card"]}"')
+    L.append(f'  mdc-shape-large: "{rc["card"]}"')
     L.append('  ha-card-border-width: "1px"')
-    L.append('  button-card-border-radius: "5px"')
+    L.append(f'  button-card-border-radius: "{rc["btn"]}"')
     # card-mod: the channel-tick signature on every ha-card (ignored if card-mod absent)
     L.append(f'  card-mod-theme: "{name}"')
     L.append('  card-mod-card: |')
-    L.append('    ha-card {')
-    L.append('      position: relative;')
-    L.append('      border: 1px solid var(--ha-card-border-color);')
-    L.append('    }')
-    L.append('    ha-card::after {')
-    L.append('      content: "";')
-    L.append('      position: absolute;')
-    L.append('      left: 0;')
-    L.append('      top: 16px;')
-    L.append('      width: 3px;')
-    L.append('      height: 20px;')
-    L.append('      border-radius: 0 2px 2px 0;')
-    L.append('      background: var(--ji-primary, var(--primary-color));')
-    L.append('      z-index: 1;')
-    L.append('      pointer-events: none;')
-    L.append('    }')
+    for line in (style["cardmod"] if style else CARD_MOD_TICK).strip("\n").split("\n"):
+        L.append('    ' + line)
     # ---- modes ----
     L.append('  modes:')
     for mode, t in (("light", light), ("dark", dark)):
         L.append(f'    {mode}:')
         for k, v in mode_vars(t):
             L.append(f'      {k}: {q(v)}')
+        if style:
+            for k, v in style["extra"](t):
+                L.append(f'      {k}: {q(v)}')
     return "\n".join(L)
 
 header = (
@@ -267,6 +281,9 @@ header = (
     "#   * the channel-tick bar on cards -> lovelace-card-mod (HACS)\n"
     "# =============================================================================\n"
 )
+import ha_styles
 blocks = [emit_theme(n, s, d) for (n, s, d) in THEMES]
+blocks += [emit_theme(n, None, d, ha_styles.load(DS, slug, base_light, base_dark, decls, resolve, block))
+           for (n, slug, d) in ha_styles.STYLES]
 OUT.write_text(header + "\n" + "\n\n".join(blocks) + "\n")
 print(f"wrote {OUT} ({len(blocks)} themes, {OUT.stat().st_size} bytes)")
