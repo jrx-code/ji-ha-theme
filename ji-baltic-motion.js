@@ -13,13 +13,18 @@ const samples = [
   ["secondary", "Szczegóły"],
   ["accent", "Wybierz"],
 ];
+const appearanceControls = [
+  { field: "background", label: "Tło", options: ["Linie", "Morze"] },
+  { field: "mode", label: "Tryb", options: ["Auto", "Jasny", "Ciemny"] },
+];
+const photoBackground = "var(--ji-baltic-photo) center / cover no-repeat";
 
-function findBackground(card) {
+function findView(card) {
   let node = card;
   while (node && node.localName !== "hui-view-container") {
     node = node.parentElement ?? node.getRootNode()?.host;
   }
-  return node?.querySelector(":scope > hui-view-background");
+  return node;
 }
 
 class BalticWaves {
@@ -147,19 +152,25 @@ class JiBalticMotion extends HTMLElement {
   setConfig(config) {
     this.preview = config.preview === true;
     this.showMotion = config.motion !== false;
+    this.appearanceControls = appearanceControls.flatMap((control) => {
+      const entity = config[`${control.field}_entity`];
+      return entity ? [{ ...control, entity }] : [];
+    });
     if (!this.showMotion) this.stop();
     this.render();
+    this.syncAppearanceState();
     this.refresh();
   }
 
   getCardSize() {
-    return this.preview ? 3 : 1;
+    return this.preview || this.appearanceControls?.length ? 3 : 1;
   }
 
   set hass(hass) {
-    if (this.lastThemes === hass.themes) return;
-    this.lastThemes = hass.themes;
-    this.refresh();
+    const themesChanged = this.currentHass?.themes !== hass.themes;
+    this.currentHass = hass;
+    const appearanceChanged = this.syncAppearanceState();
+    if (themesChanged || appearanceChanged) this.refresh();
   }
 
   connectedCallback() {
@@ -173,10 +184,11 @@ class JiBalticMotion extends HTMLElement {
     document.removeEventListener("visibilitychange", this.onVisibilityChange);
     cancelAnimationFrame(this.pending);
     this.stop();
+    this.appearanceStyle?.remove();
   }
 
   refresh = () => {
-    if (!this.isConnected || !this.toggle) return;
+    if (!this.isConnected || (!this.toggle && !this.appearanceControls?.length)) return;
     cancelAnimationFrame(this.pending);
     this.pending = requestAnimationFrame(() => this.update());
   };
@@ -186,17 +198,83 @@ class JiBalticMotion extends HTMLElement {
     else this.waves?.resume();
   };
 
+  syncAppearanceState() {
+    let changed = false;
+    for (const control of this.appearanceControls ?? []) {
+      const state = this.currentHass?.states?.[control.entity]?.state;
+      const available = control.options.includes(state);
+      const value = available ? state : control.options[0];
+      if (value !== control.value) changed = true;
+      control.value = value;
+      if (!control.saving) control.select.value = value;
+      control.select.disabled = !available || Boolean(control.saving);
+    }
+    return changed;
+  }
+
+  applyAppearance(view) {
+    const background = this.appearanceControls.find(({ field }) => field === "background")?.value;
+    const mode = this.appearanceControls.find(({ field }) => field === "mode")?.value;
+    const photo = background === "Morze";
+    const forcedMode = { Jasny: "light", Ciemny: "dark" }[mode];
+    if ((!photo && !forcedMode) || !view?.shadowRoot) {
+      this.appearanceStyle?.remove();
+      return photo;
+    }
+    if (this.appearanceStyle?.parentNode !== view.shadowRoot) {
+      this.appearanceStyle?.remove();
+      this.appearanceStyle = document.createElement("style");
+      this.appearanceStyle.dataset.jiBalticAppearance = "";
+      view.shadowRoot.prepend(this.appearanceStyle);
+      this.appearanceStyle.sheet.insertRule(":host {}");
+    }
+    const declarations = this.appearanceStyle.sheet.cssRules[0].style;
+    declarations.cssText = "";
+    if (forcedMode) {
+      const themes = this.currentHass?.themes?.themes;
+      const colors = themes?.["JI Baltic"]?.modes?.[forcedMode];
+      for (const [name, value] of Object.entries(colors ?? {})) {
+        declarations.setProperty(`--${name}`, value, "important");
+      }
+      declarations.setProperty("color-scheme", forcedMode, "important");
+    }
+    if (photo) declarations.setProperty("--lovelace-background", photoBackground, "important");
+    return photo;
+  }
+
+  async saveAppearance(control) {
+    const option = control.select.value;
+    control.saving = true;
+    control.select.disabled = true;
+    this.appearanceError.textContent = "";
+    try {
+      await this.currentHass.callService("input_select", "select_option", {
+        entity_id: control.entity,
+        option,
+      });
+    } catch {
+      this.appearanceError.textContent = "Nie udało się zapisać ustawienia.";
+    } finally {
+      control.saving = false;
+      this.syncAppearanceState();
+    }
+  }
+
   update() {
-    const background = findBackground(this);
+    const view = findView(this);
+    const photo = this.applyAppearance(view);
+    if (!this.toggle) return;
+    const background = view?.querySelector(":scope > hui-view-background");
     const color = background && getComputedStyle(background).getPropertyValue("--ji-st-hair").trim();
-    const allowed = Boolean(background?.shadowRoot && !background.background && color);
+    const allowed = Boolean(!photo && background?.shadowRoot && !background.background && color);
     const reduced = this.reducedMotion.matches;
     const enabled = allowed && !reduced && this.requested;
     this.toggle.disabled = !allowed || reduced;
     this.toggle.checked = enabled;
     this.status.textContent = reduced
       ? "Ograniczenie ruchu włączone w systemie."
-      : allowed ? "" : "Fale są dostępne w motywie JI Baltic przy tle z motywu.";
+      : allowed ? "" : photo ? "Fale są dostępne dla tła Linie." :
+        "Fale są dostępne w motywie JI Baltic przy tle z motywu.";
 
     if (!allowed || reduced || (this.waves && this.waves.background !== background)) {
       this.stop();
@@ -224,6 +302,7 @@ class JiBalticMotion extends HTMLElement {
   }
 
   render() {
+    const heading = this.preview || this.appearanceControls.length > 0;
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; color: var(--ji-on-surface); font-family: var(--ji-font-sans, sans-serif); }
@@ -234,6 +313,12 @@ class JiBalticMotion extends HTMLElement {
         h2 { margin: 0 0 10px; font-size: 19px; }
         section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ji-outline-variant); }
         .controls, .samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .appearance { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 12px; }
+        .appearance label { display: grid; gap: 5px; font-weight: 700; }
+        select { min-height: 48px; width: 100%; padding-inline: 12px;
+          font: inherit; color: var(--ji-on-surface); background: var(--ji-surface);
+          border: 1px solid var(--ji-outline); border-radius: var(--ha-button-border-radius, 8px); }
+        .appearance + .controls { margin-top: 12px; }
         .toggle { min-height: 48px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
         .toggle input { accent-color: var(--ji-primary); width: 20px; height: 20px; }
         .status { color: var(--ji-on-surface-variant); }
@@ -243,12 +328,21 @@ class JiBalticMotion extends HTMLElement {
         button[data-role="secondary"] { background: var(--ji-surface); color: var(--ji-on-surface); border-color: var(--ji-outline); }
         button[data-role="accent"] { background: var(--ji-accent-container); color: var(--ji-on-accent-container); }
         button:is(:hover, [aria-pressed="true"]) { box-shadow: inset 0 0 0 2px currentColor; }
-        button:focus-visible, input:focus-visible { outline: 2px solid var(--ji-on-surface); outline-offset: 3px; }
+        button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--ji-on-surface); outline-offset: 3px; }
         button::before { content: ""; position: absolute; inset: 9px auto 9px 5px;
           width: 3px; background: currentColor; border-radius: 2px; pointer-events: none; }
       </style>
-      <ha-card class="${this.preview ? "preview" : ""}">
-        ${this.preview ? "<h1>JI Baltic</h1>" : ""}
+      <ha-card class="${heading ? "preview" : ""}">
+        ${heading ? "<h1>JI Baltic</h1>" : ""}
+        ${this.appearanceControls.length ? `
+          <div class="appearance">
+            ${this.appearanceControls.map(({ field, label, options }) => `
+              <label><span id="label-${field}">${label}</span>
+                <select aria-labelledby="label-${field}" data-field="${field}" disabled>
+                ${options.map((option) => `<option>${option}</option>`).join("")}
+              </select></label>
+            `).join("")}
+          </div>` : ""}
         ${this.showMotion ? `<div class="controls">
           <label class="toggle"><input type="checkbox" disabled> Fale w tle</label>
           <span class="status" role="status"></span>
@@ -261,7 +355,13 @@ class JiBalticMotion extends HTMLElement {
             `).join("")}</div>
           </section>
         ` : ""}
+        ${this.appearanceControls.length ? '<span class="status appearance-error" role="status"></span>' : ""}
       </ha-card>`;
+    this.appearanceError = this.shadowRoot.querySelector(".appearance-error");
+    for (const control of this.appearanceControls) {
+      control.select = this.shadowRoot.querySelector(`select[data-field="${control.field}"]`);
+      control.select.addEventListener("change", () => this.saveAppearance(control));
+    }
     this.toggle = this.shadowRoot.querySelector("input");
     this.status = this.shadowRoot.querySelector(".status");
     this.toggle?.addEventListener("change", () => {

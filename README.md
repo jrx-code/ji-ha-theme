@@ -163,6 +163,27 @@ background: "var(--ji-baltic-photo) center / cover no-repeat"
 For the button preview on a photo view, add `motion: false` to the waves card
 configuration to hide the wave switch.
 
+### Baltic dashboard controls
+
+Use the waves card on a **JI Baltic** view with the theme's default background.
+Create two dropdown helpers with the following options in order.
+
+| Entity | Options |
+|---|---|
+| `input_select.ji_baltic_background` | `Linie`, `Morze` |
+| `input_select.ji_baltic_mode` | `Auto`, `Jasny`, `Ciemny` |
+
+```yaml
+type: custom:ji-baltic-motion
+background_entity: input_select.ji_baltic_background
+mode_entity: input_select.ji_baltic_mode
+```
+
+The view follows Home Assistant's effective light or dark mode with `Auto`.
+`Jasny` and `Ciemny` override the palette in that dashboard view.
+The helpers share their selections between devices and support automations
+through `input_select.select_option`. `Fale w tle` remains a browser setting.
+
 ## Gallery
 
 | | |
