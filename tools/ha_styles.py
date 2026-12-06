@@ -181,6 +181,11 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None
     def extra(t):
         rows = [(k[2:], v) for k, v in t.items() if k.startswith("--ji-st-")]
         rows.append(("lovelace-background", background(t)))
+        if slug == "baltic-ops":
+            rows.extend(
+                (f"ji-{role}", g(t, role))
+                for role in ("accent-container", "on-accent-container")
+            )
         if slug == "instrument":
             rows.append(("ji-st-vu", _vu(g(t, "on-surface"), g(t, "primary"))))
         return rows

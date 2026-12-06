@@ -53,8 +53,8 @@ background (`lovelace-background`) and the card look (card-mod). Source:
 | JI Liquid HUD | Space Grotesk headings, Manrope | radial blue field, waves | glass with HUD corner brackets, radius 20 |
 | JI Instrument | Space Grotesk, Space Mono | millimetre grid | screws, edge VU scale, needle swings up on hover |
 
-The moving layers of the web styles (waves, direction finding, nodes, VU needle
-ballistics) need page JS and are not part of the HA themes.
+The YAML themes render their dashboard backgrounds as static CSS. JI Baltic also
+supports the optional waves card below.
 
 Values are the resolved `--ji-*` role tokens from each source file; the YAML is
 regenerated from them, so the table and the themes cannot drift apart.
@@ -130,6 +130,21 @@ path keeps working after the upgrade.
 
 Without card-mod the `card-mod-*` keys are ignored and only the colours, radii
 and fonts apply.
+
+### Baltic waves
+
+Copy `ji-baltic-motion.js` to `/config/www/ji/` and register
+`/local/ji/ji-baltic-motion.js` as a JavaScript module in **Settings →
+Dashboards → Resources**. Add the card to a view that uses **JI Baltic** and
+inherits its theme background.
+
+```yaml
+type: custom:ji-baltic-motion
+```
+
+Waves start off. The switch saves your choice in the browser, and the card
+honours the system's reduced-motion preference. Add `preview: true` to compare
+the three button schemes without connecting the examples to devices.
 
 ## Gallery
 
