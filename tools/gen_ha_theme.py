@@ -257,6 +257,8 @@ def emit_theme(name, slug, desc, style_slug=None):
         L.append(f'  {k}: var(--ji-font-sans)')
     L.append(f'  # JI radii (buttons {rc["btn"]}, cards {rc["card"]})')
     L.append(f'  ha-card-border-radius: "{rc["card"]}"')
+    if slug == "baltic":
+        L.append(f'  ha-button-border-radius: "{rc["btn"]}"')
     L.append(f'  mdc-shape-small: "{rc["btn"]}"')
     L.append(f'  mdc-shape-medium: "{rc["card"]}"')
     L.append(f'  mdc-shape-large: "{rc["card"]}"')

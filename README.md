@@ -143,8 +143,11 @@ type: custom:ji-baltic-motion
 ```
 
 Waves start off. The switch saves your choice in the browser, and the card
-honours the system's reduced-motion preference. Add `preview: true` to compare
-the three button schemes without connecting the examples to devices.
+honours the system's reduced-motion preference. Add `preview: true` to see the
+Channel button scheme with interactive samples.
+
+The static Baltic background is also available as [light WebP](assets/baltic/background-light.webp)
+and [dark WebP](assets/baltic/background-dark.webp), both at 2560 × 1440.
 
 ## Gallery
 

@@ -8,11 +8,6 @@ const WAVELENGTH = 150;
 const PERIOD = 8000;
 const RAMP = 600;
 
-const schemes = [
-  ["aurora", "Zorza"],
-  ["glass", "Szkło"],
-  ["channel", "Kanał"],
-];
 const samples = [
   ["primary", "Włącz"],
   ["secondary", "Szczegóły"],
@@ -156,7 +151,7 @@ class JiBalticMotion extends HTMLElement {
   }
 
   getCardSize() {
-    return this.preview ? 5 : 1;
+    return this.preview ? 3 : 1;
   }
 
   set hass(hass) {
@@ -240,17 +235,14 @@ class JiBalticMotion extends HTMLElement {
         .toggle { min-height: 48px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
         .toggle input { accent-color: var(--ji-primary); width: 20px; height: 20px; }
         .status { color: var(--ji-on-surface-variant); }
-        button { min-height: 48px; cursor: pointer; padding: 0 16px; border: 1px solid transparent;
-          border-radius: 999px; font: inherit; font-weight: 700; position: relative; }
+        button { min-height: 48px; cursor: pointer; padding: 0 16px 0 20px; border: 1px solid transparent;
+          border-radius: var(--ha-button-border-radius, 8px); font: inherit; font-weight: 700; position: relative; }
         button[data-role="primary"] { background: var(--ji-primary); color: var(--ji-on-primary); }
         button[data-role="secondary"] { background: var(--ji-surface); color: var(--ji-on-surface); border-color: var(--ji-outline); }
         button[data-role="accent"] { background: var(--ji-accent-container); color: var(--ji-on-accent-container); }
         button:is(:hover, [aria-pressed="true"]) { box-shadow: inset 0 0 0 2px currentColor; }
         button:focus-visible, input:focus-visible { outline: 2px solid var(--ji-on-surface); outline-offset: 3px; }
-        .glass button[data-role="primary"] { background: var(--ji-primary-container); color: var(--ji-on-primary-container); }
-        .glass button[data-role="secondary"] { background: transparent; }
-        .channel button { border-radius: 8px; padding-left: 20px; }
-        .channel button::before { content: ""; position: absolute; inset: 9px auto 9px 5px;
+        button::before { content: ""; position: absolute; inset: 9px auto 9px 5px;
           width: 3px; background: currentColor; border-radius: 2px; pointer-events: none; }
       </style>
       <ha-card class="${this.preview ? "preview" : ""}">
@@ -259,14 +251,14 @@ class JiBalticMotion extends HTMLElement {
           <label class="toggle"><input type="checkbox" disabled> Fale w tle</label>
           <span class="status" role="status"></span>
         </div>
-        ${this.preview ? schemes.map(([scheme, name]) => `
-          <section class="${scheme}">
-            <h2>${name}</h2>
+        ${this.preview ? `
+          <section>
+            <h2>Kanał</h2>
             <div class="samples">${samples.map(([role, label]) => `
               <button type="button" data-role="${role}" aria-pressed="false">${label}</button>
             `).join("")}</div>
           </section>
-        `).join("") : ""}
+        ` : ""}
       </ha-card>`;
     this.toggle = this.shadowRoot.querySelector("input");
     this.status = this.shadowRoot.querySelector(".status");

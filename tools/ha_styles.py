@@ -193,6 +193,6 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None
     return {
         "modes": (light, dark),
         "sans": g(light, "font"), "mono": g(light, "mono"), "heading": g(light, "font-heading"),
-        "rc": {"card": g(light, "rc-card"), "btn": g(light, "rc-btn")},
+        "rc": {"card": g(light, "rc-card"), "btn": g(light, "rc-card" if slug == "baltic-ops" else "rc-btn")},
         "cardmod": CARD[slug], "extra": extra,
     }
