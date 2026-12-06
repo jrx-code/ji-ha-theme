@@ -95,10 +95,13 @@ def hexrgb(v):
 def g(t, k, fallback="#000000"):
     return t.get(f"--ji-{k}", fallback)
 
-def mode_vars(t):
+def mode_vars(t, *, style=False):
     """Map resolved JI role tokens -> HA frontend variables for one mode."""
     primary = g(t, "primary"); accent = g(t, "accent"); onprim = g(t, "on-primary")
     surface = g(t, "surface"); onsurf = g(t, "on-surface")
+    link = g(t, "link", primary)
+    # Full styles can use a fill accent that is too light for text on a surface.
+    sidebar_selected = link if style else primary
     rows = [
         # --- text ---
         ("primary-text-color", onsurf),
@@ -108,7 +111,7 @@ def mode_vars(t):
         # --- brand ---
         ("primary-color", primary),
         ("light-primary-color", g(t, "primary-container")),
-        ("dark-primary-color", g(t, "link", primary)),
+        ("dark-primary-color", link),
         ("accent-color", accent),
         # --- backgrounds ---
         ("primary-background-color", g(t, "bg")),
@@ -124,8 +127,8 @@ def mode_vars(t):
         ("sidebar-background-color", surface),
         ("sidebar-text-color", g(t, "on-surface-variant")),
         ("sidebar-icon-color", g(t, "on-surface-variant")),
-        ("sidebar-selected-text-color", primary),
-        ("sidebar-selected-icon-color", primary),
+        ("sidebar-selected-text-color", sidebar_selected),
+        ("sidebar-selected-icon-color", sidebar_selected),
         # --- icons / states ---
         ("state-icon-color", g(t, "on-surface-variant")),
         ("state-icon-active-color", primary),
@@ -260,7 +263,7 @@ def emit_theme(name, slug, desc, style=None):
     L.append('  modes:')
     for mode, t in (("light", light), ("dark", dark)):
         L.append(f'    {mode}:')
-        for k, v in mode_vars(t):
+        for k, v in mode_vars(t, style=style is not None):
             L.append(f'      {k}: {q(v)}')
         if style:
             for k, v in style["extra"](t):
