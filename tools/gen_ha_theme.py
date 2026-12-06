@@ -74,15 +74,17 @@ THEMES = [
     ("JI Terminal", "terminal", "Phosphor green — dev/logs, dark-first."),
 ]
 
-def theme_modes(slug):
-    if slug is None:
-        return dict(base_light), dict(base_dark)
+def palette_overrides(slug):
     tcss = (DS / "themes" / f"{slug}.css").read_text()
     l_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"]')))
     d_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"][data-theme="dark"]')))
-    light = dict(base_light); light.update(l_over)
-    dark  = dict(base_dark);  dark.update(d_over)
-    return light, dark
+    return l_over, d_over
+
+def theme_modes(slug):
+    if slug is None:
+        return dict(base_light), dict(base_dark)
+    light, dark = palette_overrides(slug)
+    return base_light | light, base_dark | dark
 
 def hexrgb(v):
     v = v.strip()
@@ -224,7 +226,13 @@ def q(v):
     """Quote a YAML scalar value."""
     return '"' + v.replace('"', '\\"') + '"'
 
-def emit_theme(name, slug, desc, style=None):
+def emit_theme(name, slug, desc, style_slug=None):
+    style = None
+    if style_slug:
+        style = ha_styles.load(
+            DS, style_slug, base_light, base_dark, decls, resolve, block,
+            palette=palette_overrides(slug) if slug else None,
+        )
     light, dark = style["modes"] if style else theme_modes(slug)
     sans = style["sans"] if style else SANS
     mono = style["mono"] if style else MONO
@@ -274,7 +282,7 @@ header = (
     "# =============================================================================\n"
     "# JI Engineering Style — Home Assistant theme pack\n"
     "# Generated from the design system's single source of truth:\n"
-    "#   web/ji.css (base role tokens) + themes/<name>.css (per-theme overrides).\n"
+    "#   web/ji.css (base roles), themes/<name>.css (palettes), styles/<name>.css (styles).\n"
     "# Do not hand-edit: change tokens.json / the CSS and regenerate.\n"
     "#\n"
     "# Each theme carries light + dark modes (auto-follows HA's dark mode setting).\n"
@@ -285,8 +293,7 @@ header = (
     "# =============================================================================\n"
 )
 import ha_styles
-blocks = [emit_theme(n, s, d) for (n, s, d) in THEMES]
-blocks += [emit_theme(n, None, d, ha_styles.load(DS, slug, base_light, base_dark, decls, resolve, block))
-           for (n, slug, d) in ha_styles.STYLES]
+blocks = [emit_theme(n, s, d, "baltic-ops" if s == "baltic" else None) for n, s, d in THEMES]
+blocks += [emit_theme(n, None, d, slug) for n, slug, d in ha_styles.STYLES]
 OUT.write_text(header + "\n" + "\n\n".join(blocks) + "\n")
 print(f"wrote {OUT} ({len(blocks)} themes, {OUT.stat().st_size} bytes)")

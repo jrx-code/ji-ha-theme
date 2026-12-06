@@ -1,7 +1,7 @@
 # =============================================================================
 # JI Engineering Style — Home Assistant theme pack
 # Generated from the design system's single source of truth:
-#   web/ji.css (base role tokens) + themes/<name>.css (per-theme overrides).
+#   web/ji.css (base roles), themes/<name>.css (palettes), styles/<name>.css (styles).
 # Do not hand-edit: change tokens.json / the CSS and regenerate.
 #
 # Each theme carries light + dark modes (auto-follows HA's dark mode setting).
@@ -218,10 +218,11 @@
 # JI Baltic — Baltic sea teal + amber.
 "JI Baltic":
   # typefaces (registered by ji-font.js via frontend.extra_module_url; falls back if absent)
-  ji-font-sans: "'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-  ji-font-mono: "'JetBrains Mono', 'SF Mono', 'Roboto Mono', ui-monospace, monospace"
+  ji-font-sans: "'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+  ji-font-mono: "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
+  ji-font-heading: "'IBM Plex Serif',Georgia,'Times New Roman',serif"
   ha-font-family-body: var(--ji-font-sans)
-  ha-font-family-heading: var(--ji-font-sans)
+  ha-font-family-heading: var(--ji-font-heading)
   ha-font-family-longform: var(--ji-font-sans)
   primary-font-family: var(--ji-font-sans)
   paper-font-common-base_-_font-family: var(--ji-font-sans)
@@ -234,18 +235,21 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # JI radii (buttons 5px, cards 8px)
+  # JI radii (buttons 999px, cards 8px)
   ha-card-border-radius: "8px"
-  mdc-shape-small: "5px"
+  mdc-shape-small: "999px"
   mdc-shape-medium: "8px"
   mdc-shape-large: "8px"
   ha-card-border-width: "1px"
-  button-card-border-radius: "5px"
+  button-card-border-radius: "999px"
   card-mod-theme: "JI Baltic"
   card-mod-card: |
     ha-card {
       position: relative;
-      border: 1px solid var(--ha-card-border-color);
+      border: 1px solid var(--ji-outline);
+      background: var(--ji-st-panel);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
     }
     ha-card::after {
       content: "";
@@ -255,7 +259,7 @@
       width: 3px;
       height: 20px;
       border-radius: 0 2px 2px 0;
-      background: var(--ji-primary, var(--primary-color));
+      background: var(--ji-primary);
       z-index: 1;
       pointer-events: none;
     }
@@ -281,8 +285,8 @@
       sidebar-background-color: "#FFFFFF"
       sidebar-text-color: "#4A5B63"
       sidebar-icon-color: "#4A5B63"
-      sidebar-selected-text-color: "#12647E"
-      sidebar-selected-icon-color: "#12647E"
+      sidebar-selected-text-color: "#0E5A74"
+      sidebar-selected-icon-color: "#0E5A74"
       state-icon-color: "#4A5B63"
       state-icon-active-color: "#12647E"
       state-active-color: "#12647E"
@@ -339,6 +343,11 @@
       ji-danger-bg: "#FBE4DF"
       ji-info: "#2B7FA8"
       ji-info-bg: "#E2F0F7"
+      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
+      ji-st-panel: "rgba(255,255,255,.74)"
+      ji-st-hair: "rgba(24,156,228,.16)"
+      ji-st-track: "#E4E7EC"
+      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.16) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
     dark:
       primary-text-color: "#E6EEF2"
       secondary-text-color: "#9FB3BD"
@@ -360,8 +369,8 @@
       sidebar-background-color: "#14202A"
       sidebar-text-color: "#9FB3BD"
       sidebar-icon-color: "#9FB3BD"
-      sidebar-selected-text-color: "#5BB8D4"
-      sidebar-selected-icon-color: "#5BB8D4"
+      sidebar-selected-text-color: "#8FD3EB"
+      sidebar-selected-icon-color: "#8FD3EB"
       state-icon-color: "#9FB3BD"
       state-icon-active-color: "#5BB8D4"
       state-active-color: "#5BB8D4"
@@ -418,6 +427,11 @@
       ji-danger-bg: "#3A1812"
       ji-info: "#6FB8DC"
       ji-info-bg: "#0E2A38"
+      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
+      ji-st-panel: "rgba(24,28,35,.72)"
+      ji-st-hair: "rgba(24,156,228,.13)"
+      ji-st-track: "#2A303A"
+      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.13) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
 
 # JI Polish — Polish red + crown gold.
 "JI Polish":
@@ -2254,224 +2268,6 @@
       ji-danger-bg: "#3F1515"
       ji-info: "#6FD0B8"
       ji-info-bg: "#0C2E28"
-
-# JI Baltic Ops — Style: frosted glass, diagonal hairlines, pill buttons, serif headings.
-"JI Baltic Ops":
-  # typefaces (registered by ji-font.js via frontend.extra_module_url; falls back if absent)
-  ji-font-sans: "'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
-  ji-font-mono: "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
-  ji-font-heading: "'IBM Plex Serif',Georgia,'Times New Roman',serif"
-  ha-font-family-body: var(--ji-font-sans)
-  ha-font-family-heading: var(--ji-font-heading)
-  ha-font-family-longform: var(--ji-font-sans)
-  primary-font-family: var(--ji-font-sans)
-  paper-font-common-base_-_font-family: var(--ji-font-sans)
-  code-font-family: var(--ji-font-mono)
-  mdc-typography-body1-font-family: var(--ji-font-sans)
-  mdc-typography-body2-font-family: var(--ji-font-sans)
-  mdc-typography-subtitle1-font-family: var(--ji-font-sans)
-  mdc-typography-subtitle2-font-family: var(--ji-font-sans)
-  mdc-typography-caption-font-family: var(--ji-font-sans)
-  mdc-typography-button-font-family: var(--ji-font-sans)
-  mdc-typography-headline6-font-family: var(--ji-font-sans)
-  mdc-typography-overline-font-family: var(--ji-font-sans)
-  # JI radii (buttons 999px, cards 8px)
-  ha-card-border-radius: "8px"
-  mdc-shape-small: "999px"
-  mdc-shape-medium: "8px"
-  mdc-shape-large: "8px"
-  ha-card-border-width: "1px"
-  button-card-border-radius: "999px"
-  card-mod-theme: "JI Baltic Ops"
-  card-mod-card: |
-    ha-card {
-      position: relative;
-      border: 1px solid var(--ji-outline);
-      background: var(--ji-st-panel);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-    }
-    ha-card::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 16px;
-      width: 3px;
-      height: 20px;
-      border-radius: 0 2px 2px 0;
-      background: var(--ji-primary);
-      z-index: 1;
-      pointer-events: none;
-    }
-  modes:
-    light:
-      primary-text-color: "#101828"
-      secondary-text-color: "#475467"
-      text-primary-color: "#FFFFFF"
-      disabled-text-color: "#CBD8E3"
-      primary-color: "#1557C0"
-      light-primary-color: "#EAF1FC"
-      dark-primary-color: "#0F47A3"
-      accent-color: "#189CE4"
-      primary-background-color: "#F4F8FB"
-      secondary-background-color: "#EEF4F9"
-      card-background-color: "#FFFFFF"
-      ha-card-background: "#FFFFFF"
-      ha-card-border-color: "#DDE7EF"
-      divider-color: "#DDE7EF"
-      app-header-background-color: "#FFFFFF"
-      app-header-text-color: "#101828"
-      app-header-selection-bar-color: "#1557C0"
-      sidebar-background-color: "#FFFFFF"
-      sidebar-text-color: "#475467"
-      sidebar-icon-color: "#475467"
-      sidebar-selected-text-color: "#0F47A3"
-      sidebar-selected-icon-color: "#0F47A3"
-      state-icon-color: "#475467"
-      state-icon-active-color: "#1557C0"
-      state-active-color: "#1557C0"
-      paper-item-icon-color: "#475467"
-      paper-item-icon-active-color: "#1557C0"
-      switch-checked-color: "#1557C0"
-      switch-checked-button-color: "#1557C0"
-      switch-checked-track-color: "#EAF1FC"
-      switch-unchecked-button-color: "#475467"
-      switch-unchecked-track-color: "#CBD8E3"
-      paper-toggle-button-checked-button-color: "#1557C0"
-      paper-toggle-button-checked-bar-color: "#1557C0"
-      paper-slider-active-color: "#1557C0"
-      paper-slider-knob-color: "#1557C0"
-      error-color: "#B42318"
-      warning-color: "#8A3B05"
-      success-color: "#137547"
-      info-color: "#1550A8"
-      mdc-theme-primary: "#1557C0"
-      mdc-theme-secondary: "#189CE4"
-      mdc-theme-on-primary: "#FFFFFF"
-      mdc-theme-surface: "#FFFFFF"
-      mdc-theme-on-surface: "#101828"
-      label-badge-background-color: "#FFFFFF"
-      label-badge-text-color: "#101828"
-      label-badge-red: "#B42318"
-      label-badge-green: "#137547"
-      label-badge-blue: "#1550A8"
-      label-badge-yellow: "#8A3B05"
-      table-row-background-color: "#FFFFFF"
-      table-row-alternative-background-color: "#EEF4F9"
-      code-editor-background-color: "#EEF4F9"
-      rgb-primary-color: "21, 87, 192"
-      rgb-accent-color: "24, 156, 228"
-      rgb-primary-text-color: "16, 24, 40"
-      rgb-card-background-color: "255, 255, 255"
-      ji-primary: "#1557C0"
-      ji-on-primary: "#FFFFFF"
-      ji-primary-container: "#EAF1FC"
-      ji-on-primary-container: "#0C3C87"
-      ji-accent: "#189CE4"
-      ji-bg: "#F4F8FB"
-      ji-surface: "#FFFFFF"
-      ji-on-surface: "#101828"
-      ji-surface-variant: "#EEF4F9"
-      ji-on-surface-variant: "#475467"
-      ji-outline: "#CBD8E3"
-      ji-outline-variant: "#DDE7EF"
-      ji-success: "#137547"
-      ji-success-bg: "#E6F4EC"
-      ji-warning: "#8A3B05"
-      ji-warning-bg: "#FDEBD8"
-      ji-danger: "#B42318"
-      ji-danger-bg: "#FDE2E2"
-      ji-info: "#1550A8"
-      ji-info-bg: "#E8F0FD"
-      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
-      ji-st-panel: "rgba(255,255,255,.74)"
-      ji-st-hair: "rgba(24,156,228,.16)"
-      ji-st-track: "#E4E7EC"
-      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.16) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
-    dark:
-      primary-text-color: "#ECEFF3"
-      secondary-text-color: "#A9B1BD"
-      text-primary-color: "#071F47"
-      disabled-text-color: "#2F3A47"
-      primary-color: "#5FB3F0"
-      light-primary-color: "#13263F"
-      dark-primary-color: "#8EC1FF"
-      accent-color: "#189CE4"
-      primary-background-color: "#121821"
-      secondary-background-color: "#1F2631"
-      card-background-color: "#181E27"
-      ha-card-background: "#181E27"
-      ha-card-border-color: "#253040"
-      divider-color: "#253040"
-      app-header-background-color: "#181E27"
-      app-header-text-color: "#ECEFF3"
-      app-header-selection-bar-color: "#5FB3F0"
-      sidebar-background-color: "#181E27"
-      sidebar-text-color: "#A9B1BD"
-      sidebar-icon-color: "#A9B1BD"
-      sidebar-selected-text-color: "#8EC1FF"
-      sidebar-selected-icon-color: "#8EC1FF"
-      state-icon-color: "#A9B1BD"
-      state-icon-active-color: "#5FB3F0"
-      state-active-color: "#5FB3F0"
-      paper-item-icon-color: "#A9B1BD"
-      paper-item-icon-active-color: "#5FB3F0"
-      switch-checked-color: "#5FB3F0"
-      switch-checked-button-color: "#5FB3F0"
-      switch-checked-track-color: "#13263F"
-      switch-unchecked-button-color: "#A9B1BD"
-      switch-unchecked-track-color: "#2F3A47"
-      paper-toggle-button-checked-button-color: "#5FB3F0"
-      paper-toggle-button-checked-bar-color: "#5FB3F0"
-      paper-slider-active-color: "#5FB3F0"
-      paper-slider-knob-color: "#5FB3F0"
-      error-color: "#C5221A"
-      warning-color: "#FFB870"
-      success-color: "#45C98A"
-      info-color: "#8EC1FF"
-      mdc-theme-primary: "#5FB3F0"
-      mdc-theme-secondary: "#189CE4"
-      mdc-theme-on-primary: "#071F47"
-      mdc-theme-surface: "#181E27"
-      mdc-theme-on-surface: "#ECEFF3"
-      label-badge-background-color: "#181E27"
-      label-badge-text-color: "#ECEFF3"
-      label-badge-red: "#C5221A"
-      label-badge-green: "#45C98A"
-      label-badge-blue: "#8EC1FF"
-      label-badge-yellow: "#FFB870"
-      table-row-background-color: "#181E27"
-      table-row-alternative-background-color: "#1F2631"
-      code-editor-background-color: "#1F2631"
-      rgb-primary-color: "95, 179, 240"
-      rgb-accent-color: "24, 156, 228"
-      rgb-primary-text-color: "236, 239, 243"
-      rgb-card-background-color: "24, 30, 39"
-      ji-primary: "#5FB3F0"
-      ji-on-primary: "#071F47"
-      ji-primary-container: "#13263F"
-      ji-on-primary-container: "#CFE4FB"
-      ji-accent: "#189CE4"
-      ji-bg: "#121821"
-      ji-surface: "#181E27"
-      ji-on-surface: "#ECEFF3"
-      ji-surface-variant: "#1F2631"
-      ji-on-surface-variant: "#A9B1BD"
-      ji-outline: "#2F3A47"
-      ji-outline-variant: "#253040"
-      ji-success: "#45C98A"
-      ji-success-bg: "#13291E"
-      ji-warning: "#FFB870"
-      ji-warning-bg: "#3A2410"
-      ji-danger: "#C5221A"
-      ji-danger-bg: "#3F1515"
-      ji-info: "#8EC1FF"
-      ji-info-bg: "#13263F"
-      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
-      ji-st-panel: "rgba(24,28,35,.72)"
-      ji-st-hair: "rgba(24,156,228,.13)"
-      ji-st-track: "#2A303A"
-      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.13) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
 
 # JI Khaki Field — Style: staff map sheet, contour lines, km grid, hazard tape on hover.
 "JI Khaki Field":

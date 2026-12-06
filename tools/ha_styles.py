@@ -13,7 +13,6 @@ import re
 import urllib.parse
 
 STYLES = [
-    ("JI Baltic Ops", "baltic-ops", "Style: frosted glass, diagonal hairlines, pill buttons, serif headings."),
     ("JI Khaki Field", "khaki-field", "Style: staff map sheet, contour lines, km grid, hazard tape on hover."),
     ("JI Liquid HUD", "liquid-hud", "Style: kiosk, radial blue field, waves, HUD corner brackets."),
     ("JI Instrument", "instrument", "Style: device panel, mm grid, screws, edge VU scale."),
@@ -150,13 +149,14 @@ ha-card:hover::before, ha-card:focus-within::before {
 }
 
 
-def load(DS, slug, base_light, base_dark, decls, resolve, block):
+def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None):
     css = (DS / "styles" / f"{slug}.css").read_text()
     sel = f':root[data-ji-style="{slug}"]'
     l_raw = decls(block(css, sel))
     d_raw = decls(block(css, f'{sel}[data-theme="dark"]'))
-    light = dict(base_light); light.update(resolve({**base_light, **l_raw}))
-    dark = dict(base_dark); dark.update(resolve({**base_dark, **l_raw, **d_raw}))
+    palette_light, palette_dark = palette if palette else ({}, {})
+    light = resolve(base_light | l_raw | palette_light)
+    dark = resolve(base_dark | l_raw | d_raw | palette_dark)
     g = lambda t, k: t[f"--ji-{k}"]
 
     contour = _url(css, "mask:url(") if slug == "khaki-field" else None

@@ -1,7 +1,7 @@
 # JI Engineering Style — Home Assistant theme pack
 
 The JI Engineering Style design system, as a set of Home Assistant frontend
-themes. One package, fifteen themes,
+themes. One package, fourteen themes,
 each carrying **light + dark** modes that follow Home Assistant's own dark-mode
 setting. Colours, tight radii and the Manrope/JetBrains type pair come straight
 from the design system's single source of truth (`web/ji.css` + `themes/*.css`);
@@ -11,9 +11,8 @@ the theme YAML is generated from it, not hand-tuned.
 
 ## What you get
 
-- **15 themes** — the base brand identity, ten palettes (Baltic, Polish,
-  Tatra, Mazury, Forest, Graphite, Copper, Nord, HighVis, Terminal) and four full
-  styles (Baltic Ops, Khaki Field, Liquid HUD, Instrument).
+- **14 themes** including Baltic, which combines the sea and amber palette
+  with the Baltic Ops style.
 - **Light + dark** per theme, auto-following the frontend dark-mode setting.
 - **Tight JI radii** in the palette themes — 8px cards, 5px controls (styles bring their own) (not the generic 12–24px look).
 - The **channel-tick signature** — the 3px accent bar on the leading edge of
@@ -30,7 +29,7 @@ neither.
 | Theme (HA name) | Primary (light / dark) | Accent | Źródło |
 |---|---|---|---|
 | JI Engineering | `#1557C0` / `#5FB3F0` | azure `#189CE4` | `ji-design-system/web/ji.css` |
-| JI Baltic | `#12647E` / `#5BB8D4` | amber `#C77D27` | `ji-design-system/themes/baltic.css` |
+| JI Baltic | `#12647E` / `#5BB8D4` | amber `#C77D27` / `#E8A23D` | `themes/baltic.css` + `styles/baltic-ops.css` |
 | JI Polish | `#C8102E` / `#FF7A88` | gold `#C8A23C` | `ji-design-system/themes/polish.css` |
 | JI Tatra | `#3E4A5B` / `#9FB2C6` | pine `#4C8C5A` | `ji-design-system/themes/tatra.css` |
 | JI Mazury | `#1F6E6A` / `#5FC6BC` | reed gold `#C9A227` | `ji-design-system/themes/mazury.css` |
@@ -49,7 +48,7 @@ background (`lovelace-background`) and the card look (card-mod). Source:
 
 | Theme | Faces | Background | Cards (card-mod) |
 |---|---|---|---|
-| JI Baltic Ops | IBM Plex Serif headings, Manrope | aurora + diagonal hairlines | frosted glass, channel tick |
+| JI Baltic | IBM Plex Serif headings, Manrope | aurora + diagonal hairlines | frosted glass, channel tick |
 | JI Khaki Field | Saira Stencil One, IBM Plex Sans Condensed | khaki paper, contour lines, km grid | hard double frame, hazard tape slides in on hover |
 | JI Liquid HUD | Space Grotesk headings, Manrope | radial blue field, waves | glass with HUD corner brackets, radius 20 |
 | JI Instrument | Space Grotesk, Space Mono | millimetre grid | screws, edge VU scale, needle swings up on hover |
@@ -141,8 +140,9 @@ and fonts apply.
 | ![Polish light](docs/polish-light.png) | ![Graphite dark](docs/graphite-dark.png) |
 | **JI Polish — light** | **JI Graphite — dark** |
 
-Screenshots: Home Assistant 2026.9.1, verified live on the JI test instance with
-card-mod and the font module wired.
+Screenshots from the JI test instance with card-mod and the font module loaded.
+Baltic shows the combined theme on Home Assistant 2026.12.0. Polish and Graphite
+were captured on 2026.9.1.
 
 ## Source of truth / regenerating
 
