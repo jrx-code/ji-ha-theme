@@ -349,6 +349,7 @@
       ji-st-hair: "rgba(24,156,228,.16)"
       ji-st-track: "#E4E7EC"
       lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.16) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
+      ji-baltic-photo: "url('/local/ji/baltic/sea-light.webp')"
       ji-accent-container: "#FBEAD2"
       ji-on-accent-container: "#5A3608"
     dark:
@@ -435,6 +436,7 @@
       ji-st-hair: "rgba(24,156,228,.13)"
       ji-st-track: "#2A303A"
       lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.13) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
+      ji-baltic-photo: "url('/local/ji/baltic/sea-dark.webp')"
       ji-accent-container: "#3A2A12"
       ji-on-accent-container: "#F6DCB4"
 

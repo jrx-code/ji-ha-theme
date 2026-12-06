@@ -149,6 +149,20 @@ Channel button scheme with interactive samples.
 The static Baltic background is also available as [light WebP](assets/baltic/background-light.webp)
 and [dark WebP](assets/baltic/background-dark.webp), both at 2560 × 1440.
 
+### Baltic coast photo background
+
+Copy [morning mist](assets/baltic/sea-light.webp) and [blue hour](assets/baltic/sea-dark.webp)
+to `/config/www/ji/baltic/` with their original filenames. On a dashboard view
+using **JI Baltic**, set this background to follow the current light or dark mode.
+
+```yaml
+theme: JI Baltic
+background: "var(--ji-baltic-photo) center / cover no-repeat"
+```
+
+For the button preview on a photo view, add `motion: false` to the waves card
+configuration to hide the wave switch.
+
 ## Gallery
 
 | | |

@@ -276,7 +276,7 @@ def emit_theme(name, slug, desc, style_slug=None):
         for k, v in mode_vars(t, style=style is not None):
             L.append(f'      {k}: {q(v)}')
         if style:
-            for k, v in style["extra"](t):
+            for k, v in style["extra"](t, mode):
                 L.append(f'      {k}: {q(v)}')
     return "\n".join(L)
 

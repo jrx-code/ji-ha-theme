@@ -146,6 +146,8 @@ class JiBalticMotion extends HTMLElement {
 
   setConfig(config) {
     this.preview = config.preview === true;
+    this.showMotion = config.motion !== false;
+    if (!this.showMotion) this.stop();
     this.render();
     this.refresh();
   }
@@ -247,10 +249,10 @@ class JiBalticMotion extends HTMLElement {
       </style>
       <ha-card class="${this.preview ? "preview" : ""}">
         ${this.preview ? "<h1>JI Baltic</h1>" : ""}
-        <div class="controls">
+        ${this.showMotion ? `<div class="controls">
           <label class="toggle"><input type="checkbox" disabled> Fale w tle</label>
           <span class="status" role="status"></span>
-        </div>
+        </div>` : ""}
         ${this.preview ? `
           <section>
             <h2>Kanał</h2>
@@ -262,7 +264,7 @@ class JiBalticMotion extends HTMLElement {
       </ha-card>`;
     this.toggle = this.shadowRoot.querySelector("input");
     this.status = this.shadowRoot.querySelector(".status");
-    this.toggle.addEventListener("change", () => {
+    this.toggle?.addEventListener("change", () => {
       this.requested = this.toggle.checked;
       try {
         localStorage.setItem(STORAGE_KEY, this.requested ? "on" : "off");

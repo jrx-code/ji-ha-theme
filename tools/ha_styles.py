@@ -178,10 +178,11 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None
         return (f"linear-gradient({g2} 1px,transparent 1px) 0 0/40px 40px, linear-gradient(90deg,{g2} 1px,transparent 1px) 0 0/40px 40px, "
                 f"linear-gradient({g1} 1px,transparent 1px) 0 0/8px 8px, linear-gradient(90deg,{g1} 1px,transparent 1px) 0 0/8px 8px, {page}")
 
-    def extra(t):
+    def extra(t, mode):
         rows = [(k[2:], v) for k, v in t.items() if k.startswith("--ji-st-")]
         rows.append(("lovelace-background", background(t)))
         if slug == "baltic-ops":
+            rows.append(("ji-baltic-photo", f"url('/local/ji/baltic/sea-{mode}.webp')"))
             rows.extend(
                 (f"ji-{role}", g(t, role))
                 for role in ("accent-container", "on-accent-container")
