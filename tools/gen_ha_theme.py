@@ -70,6 +70,33 @@ THEMES = [
     ("JI Terminal", "terminal", "Phosphor green — dev/logs, dark-first."),
 ]
 
+# Card finish set with the theme alone (no card-mod): a solid surface plus an
+# inset shadow that lights the top of the card. A gradient cannot go into
+# ha-card-background, because the calendar panel and the automation trace graph
+# read that variable as background-color. ji-card-* mirror the values for the
+# JI Style panel.
+CARD_FINISH = {
+    "JI Engineering": {
+        "light": ("#F5F7FA",
+                  "inset 0 48px 40px -32px #FFFFFF, 0 1px 2px rgba(16, 24, 40, .08)"),
+        "dark": ("#161A20",
+                 "inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 48px 40px -32px #1E232C, "
+                 "0 1px 2px rgba(0, 0, 0, .45)"),
+    },
+}
+
+def finish_rows(rows, name, mode):
+    if name not in CARD_FINISH:
+        return rows
+    surface, shadow = CARD_FINISH[name][mode]
+    rows = [(k, v) for k, v in rows if k != "ha-card-background"]
+    return rows + [
+        ("ha-card-background", surface),
+        ("ha-card-box-shadow", shadow),
+        ("ji-card-surface", surface),
+        ("ji-card-shadow", shadow),
+    ]
+
 def palette_overrides(slug):
     tcss = (DS / "themes" / f"{slug}.css").read_text()
     l_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"]')))
@@ -269,7 +296,7 @@ def emit_theme(name, slug, desc, style_slug=None):
     L.append('  modes:')
     for mode, t in (("light", light), ("dark", dark)):
         L.append(f'    {mode}:')
-        for k, v in mode_vars(t, style=style is not None):
+        for k, v in finish_rows(list(mode_vars(t, style=style is not None)), name, mode):
             L.append(f'      {k}: {q(v)}')
         if style:
             for k, v in style["extra"](t, mode):

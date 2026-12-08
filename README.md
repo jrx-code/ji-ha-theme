@@ -24,6 +24,13 @@ works: without the font module the type falls back to the system sans/mono;
 without card-mod the channel-tick simply does not draw. Colours and radii need
 neither.
 
+JI Engineering cards also carry a finish that needs neither: a solid
+`ha-card-background` with an inset `ha-card-box-shadow` that lights the top of
+the card. The values are set in `CARD_FINISH` in `tools/gen_ha_theme.py` and
+mirrored as `ji-card-surface` and `ji-card-shadow` for the JI Style panel. A
+gradient cannot go into `ha-card-background`, because the calendar panel and the
+automation trace graph read it as `background-color`.
+
 ## Themes
 
 | Theme (HA name) | Primary (light / dark) | Accent | Źródło |
