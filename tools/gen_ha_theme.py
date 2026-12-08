@@ -63,14 +63,10 @@ base_dark.setdefault("--ji-accent", base_dark.get("--ji-azure", "#189CE4"))
 THEMES = [
     ("JI Engineering", None, "Brand blue #1557C0 — the default JI identity."),
     ("JI Baltic",   "baltic",   "Baltic sea teal + amber."),
-    ("JI Polish",   "polish",   "Polish red + crown gold."),
-    ("JI Tatra",    "tatra",    "Granite slate + pine."),
-    ("JI Mazury",   "mazury",   "Lake teal + reed gold."),
     ("JI Forest",   "forest",   "Pine green + copper."),
     ("JI Graphite", "graphite", "Graphite + cyan — panels/monitoring."),
     ("JI Copper",   "copper",   "Steel slate + copper — maker/engineering."),
     ("JI Nord",     "nord",     "Frost + aurora."),
-    ("JI HighVis",  "highvis",  "Safety amber — alarms/ops."),
     ("JI Terminal", "terminal", "Phosphor green — dev/logs, dark-first."),
 ]
 
