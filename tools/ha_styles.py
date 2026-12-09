@@ -13,7 +13,6 @@ import re
 import urllib.parse
 
 STYLES = [
-    ("JI Baltic Ops", "baltic-ops", "Style: frosted glass, diagonal hairlines, pill buttons, serif headings."),
     ("JI Khaki Field", "khaki-field", "Style: staff map sheet, contour lines, km grid, hazard tape on hover."),
     ("JI Liquid HUD", "liquid-hud", "Style: kiosk, radial blue field, waves, HUD corner brackets."),
     ("JI Instrument", "instrument", "Style: device panel, mm grid, screws, edge VU scale."),
@@ -150,13 +149,14 @@ ha-card:hover::before, ha-card:focus-within::before {
 }
 
 
-def load(DS, slug, base_light, base_dark, decls, resolve, block):
+def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None):
     css = (DS / "styles" / f"{slug}.css").read_text()
     sel = f':root[data-ji-style="{slug}"]'
     l_raw = decls(block(css, sel))
     d_raw = decls(block(css, f'{sel}[data-theme="dark"]'))
-    light = dict(base_light); light.update(resolve({**base_light, **l_raw}))
-    dark = dict(base_dark); dark.update(resolve({**base_dark, **l_raw, **d_raw}))
+    palette_light, palette_dark = palette if palette else ({}, {})
+    light = resolve(base_light | l_raw | palette_light)
+    dark = resolve(base_dark | l_raw | d_raw | palette_dark)
     g = lambda t, k: t[f"--ji-{k}"]
 
     contour = _url(css, "mask:url(") if slug == "khaki-field" else None
@@ -178,9 +178,15 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block):
         return (f"linear-gradient({g2} 1px,transparent 1px) 0 0/40px 40px, linear-gradient(90deg,{g2} 1px,transparent 1px) 0 0/40px 40px, "
                 f"linear-gradient({g1} 1px,transparent 1px) 0 0/8px 8px, linear-gradient(90deg,{g1} 1px,transparent 1px) 0 0/8px 8px, {page}")
 
-    def extra(t):
+    def extra(t, mode):
         rows = [(k[2:], v) for k, v in t.items() if k.startswith("--ji-st-")]
         rows.append(("lovelace-background", background(t)))
+        if slug == "baltic-ops":
+            rows.append(("ji-baltic-photo", f"url('/local/ji/baltic/sea-{mode}.webp')"))
+            rows.extend(
+                (f"ji-{role}", g(t, role))
+                for role in ("accent-container", "on-accent-container")
+            )
         if slug == "instrument":
             rows.append(("ji-st-vu", _vu(g(t, "on-surface"), g(t, "primary"))))
         return rows
@@ -188,6 +194,6 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block):
     return {
         "modes": (light, dark),
         "sans": g(light, "font"), "mono": g(light, "mono"), "heading": g(light, "font-heading"),
-        "rc": {"card": g(light, "rc-card"), "btn": g(light, "rc-btn")},
+        "rc": {"card": g(light, "rc-card"), "btn": g(light, "rc-card" if slug == "baltic-ops" else "rc-btn")},
         "cardmod": CARD[slug], "extra": extra,
     }

@@ -63,26 +63,24 @@ base_dark.setdefault("--ji-accent", base_dark.get("--ji-azure", "#189CE4"))
 THEMES = [
     ("JI Engineering", None, "Brand blue #1557C0 — the default JI identity."),
     ("JI Baltic",   "baltic",   "Baltic sea teal + amber."),
-    ("JI Polish",   "polish",   "Polish red + crown gold."),
-    ("JI Tatra",    "tatra",    "Granite slate + pine."),
-    ("JI Mazury",   "mazury",   "Lake teal + reed gold."),
     ("JI Forest",   "forest",   "Pine green + copper."),
     ("JI Graphite", "graphite", "Graphite + cyan — panels/monitoring."),
     ("JI Copper",   "copper",   "Steel slate + copper — maker/engineering."),
     ("JI Nord",     "nord",     "Frost + aurora."),
-    ("JI HighVis",  "highvis",  "Safety amber — alarms/ops."),
     ("JI Terminal", "terminal", "Phosphor green — dev/logs, dark-first."),
 ]
+
+def palette_overrides(slug):
+    tcss = (DS / "themes" / f"{slug}.css").read_text()
+    l_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"]')))
+    d_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"][data-theme="dark"]')))
+    return l_over, d_over
 
 def theme_modes(slug):
     if slug is None:
         return dict(base_light), dict(base_dark)
-    tcss = (DS / "themes" / f"{slug}.css").read_text()
-    l_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"]')))
-    d_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"][data-theme="dark"]')))
-    light = dict(base_light); light.update(l_over)
-    dark  = dict(base_dark);  dark.update(d_over)
-    return light, dark
+    light, dark = palette_overrides(slug)
+    return base_light | light, base_dark | dark
 
 def hexrgb(v):
     v = v.strip()
@@ -95,10 +93,13 @@ def hexrgb(v):
 def g(t, k, fallback="#000000"):
     return t.get(f"--ji-{k}", fallback)
 
-def mode_vars(t):
+def mode_vars(t, *, style=False):
     """Map resolved JI role tokens -> HA frontend variables for one mode."""
     primary = g(t, "primary"); accent = g(t, "accent"); onprim = g(t, "on-primary")
     surface = g(t, "surface"); onsurf = g(t, "on-surface")
+    link = g(t, "link", primary)
+    # Full styles can use a fill accent that is too light for text on a surface.
+    sidebar_selected = link if style else primary
     rows = [
         # --- text ---
         ("primary-text-color", onsurf),
@@ -108,7 +109,7 @@ def mode_vars(t):
         # --- brand ---
         ("primary-color", primary),
         ("light-primary-color", g(t, "primary-container")),
-        ("dark-primary-color", g(t, "link", primary)),
+        ("dark-primary-color", link),
         ("accent-color", accent),
         # --- backgrounds ---
         ("primary-background-color", g(t, "bg")),
@@ -124,8 +125,8 @@ def mode_vars(t):
         ("sidebar-background-color", surface),
         ("sidebar-text-color", g(t, "on-surface-variant")),
         ("sidebar-icon-color", g(t, "on-surface-variant")),
-        ("sidebar-selected-text-color", primary),
-        ("sidebar-selected-icon-color", primary),
+        ("sidebar-selected-text-color", sidebar_selected),
+        ("sidebar-selected-icon-color", sidebar_selected),
         # --- icons / states ---
         ("state-icon-color", g(t, "on-surface-variant")),
         ("state-icon-active-color", primary),
@@ -221,7 +222,13 @@ def q(v):
     """Quote a YAML scalar value."""
     return '"' + v.replace('"', '\\"') + '"'
 
-def emit_theme(name, slug, desc, style=None):
+def emit_theme(name, slug, desc, style_slug=None):
+    style = None
+    if style_slug:
+        style = ha_styles.load(
+            DS, style_slug, base_light, base_dark, decls, resolve, block,
+            palette=palette_overrides(slug) if slug else None,
+        )
     light, dark = style["modes"] if style else theme_modes(slug)
     sans = style["sans"] if style else SANS
     mono = style["mono"] if style else MONO
@@ -246,6 +253,8 @@ def emit_theme(name, slug, desc, style=None):
         L.append(f'  {k}: var(--ji-font-sans)')
     L.append(f'  # JI radii (buttons {rc["btn"]}, cards {rc["card"]})')
     L.append(f'  ha-card-border-radius: "{rc["card"]}"')
+    if slug == "baltic":
+        L.append(f'  ha-button-border-radius: "{rc["btn"]}"')
     L.append(f'  mdc-shape-small: "{rc["btn"]}"')
     L.append(f'  mdc-shape-medium: "{rc["card"]}"')
     L.append(f'  mdc-shape-large: "{rc["card"]}"')
@@ -260,10 +269,10 @@ def emit_theme(name, slug, desc, style=None):
     L.append('  modes:')
     for mode, t in (("light", light), ("dark", dark)):
         L.append(f'    {mode}:')
-        for k, v in mode_vars(t):
+        for k, v in mode_vars(t, style=style is not None):
             L.append(f'      {k}: {q(v)}')
         if style:
-            for k, v in style["extra"](t):
+            for k, v in style["extra"](t, mode):
                 L.append(f'      {k}: {q(v)}')
     return "\n".join(L)
 
@@ -271,7 +280,7 @@ header = (
     "# =============================================================================\n"
     "# JI Engineering Style — Home Assistant theme pack\n"
     "# Generated from the design system's single source of truth:\n"
-    "#   web/ji.css (base role tokens) + themes/<name>.css (per-theme overrides).\n"
+    "#   web/ji.css (base roles), themes/<name>.css (palettes), styles/<name>.css (styles).\n"
     "# Do not hand-edit: change tokens.json / the CSS and regenerate.\n"
     "#\n"
     "# Each theme carries light + dark modes (auto-follows HA's dark mode setting).\n"
@@ -282,8 +291,7 @@ header = (
     "# =============================================================================\n"
 )
 import ha_styles
-blocks = [emit_theme(n, s, d) for (n, s, d) in THEMES]
-blocks += [emit_theme(n, None, d, ha_styles.load(DS, slug, base_light, base_dark, decls, resolve, block))
-           for (n, slug, d) in ha_styles.STYLES]
+blocks = [emit_theme(n, s, d, "baltic-ops" if s == "baltic" else None) for n, s, d in THEMES]
+blocks += [emit_theme(n, None, d, slug) for n, slug, d in ha_styles.STYLES]
 OUT.write_text(header + "\n" + "\n\n".join(blocks) + "\n")
 print(f"wrote {OUT} ({len(blocks)} themes, {OUT.stat().st_size} bytes)")
