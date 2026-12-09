@@ -97,6 +97,28 @@ def finish_rows(rows, name, mode):
         ("ji-card-shadow", shadow),
     ]
 
+# JI Baltic "Fala" (sea glass) with the theme alone: translucent card surface with a top
+# highlight and a soft shadow, a white switch thumb on a teal track. The values come from
+# ha_styles.fala() via the ji-st-* tokens; card-mod adds the blur and the wave edge on top.
+def sea_glass_rows(rows, name, t):
+    if name != "JI Baltic":
+        return rows
+    g_ = lambda k: t[f"--ji-{k}"]
+    replace = {
+        "ha-card-background": g_("st-panel"),
+        "ha-card-border-color": g_("st-edge"),
+    }
+    rows = [(k, replace.get(k, v)) for k, v in rows]
+    return rows + [
+        ("ha-card-box-shadow", g_("st-card-shadow")),
+        ("ji-card-surface", g_("st-panel")),
+        ("ji-card-shadow", g_("st-card-shadow")),
+        ("ha-switch-checked-background-color", g_("primary")),
+        ("ha-switch-checked-border-color", g_("primary")),
+        ("ha-switch-checked-thumb-background-color", "#FFFFFF"),
+        ("ha-switch-checked-thumb-border-color", "#FFFFFF"),
+    ]
+
 def palette_overrides(slug):
     tcss = (DS / "themes" / f"{slug}.css").read_text()
     l_over = resolve(decls(block(tcss, f':root[data-ji-theme="{slug}"]')))
@@ -282,11 +304,17 @@ def emit_theme(name, slug, desc, style_slug=None):
     L.append(f'  ha-card-border-radius: "{rc["card"]}"')
     if slug == "baltic":
         L.append(f'  ha-button-border-radius: "{rc["btn"]}"')
-    L.append(f'  mdc-shape-small: "{rc["btn"]}"')
+        L.append('  # sea glass (Fala): round tile icons, pill features and badges, lifted switch thumb')
+        L.append('  ha-tile-icon-border-radius: "50%"')
+        L.append(f'  ha-card-features-border-radius: "{rc["btn"]}"')
+        L.append(f'  ha-badge-border-radius: "{rc["btn"]}"')
+        L.append('  ha-switch-thumb-box-shadow: "0 2px 4px rgba(6, 48, 63, .35)"')
+    small = "8px" if slug == "baltic" else rc["btn"]
+    L.append(f'  mdc-shape-small: "{small}"')
     L.append(f'  mdc-shape-medium: "{rc["card"]}"')
     L.append(f'  mdc-shape-large: "{rc["card"]}"')
     L.append('  ha-card-border-width: "1px"')
-    L.append(f'  button-card-border-radius: "{rc["btn"]}"')
+    L.append(f'  button-card-border-radius: "{rc["card"] if slug == "baltic" else rc["btn"]}"')
     # card-mod: the channel-tick signature on every ha-card (ignored if card-mod absent)
     L.append(f'  card-mod-theme: "{name}"')
     L.append('  card-mod-card: |')
@@ -296,7 +324,8 @@ def emit_theme(name, slug, desc, style_slug=None):
     L.append('  modes:')
     for mode, t in (("light", light), ("dark", dark)):
         L.append(f'    {mode}:')
-        for k, v in finish_rows(list(mode_vars(t, style=style is not None)), name, mode):
+        rows = finish_rows(list(mode_vars(t, style=style is not None)), name, mode)
+        for k, v in sea_glass_rows(rows, name, t):
             L.append(f'      {k}: {q(v)}')
         if style:
             for k, v in style["extra"](t, mode):

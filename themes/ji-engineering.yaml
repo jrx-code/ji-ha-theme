@@ -241,34 +241,57 @@
   mdc-typography-button-font-family: var(--ji-font-sans)
   mdc-typography-headline6-font-family: var(--ji-font-sans)
   mdc-typography-overline-font-family: var(--ji-font-sans)
-  # JI radii (buttons 8px, cards 8px)
-  ha-card-border-radius: "8px"
-  ha-button-border-radius: "8px"
+  # JI radii (buttons 999px, cards 18px)
+  ha-card-border-radius: "18px"
+  ha-button-border-radius: "999px"
+  # sea glass (Fala): round tile icons, pill features and badges, lifted switch thumb
+  ha-tile-icon-border-radius: "50%"
+  ha-card-features-border-radius: "999px"
+  ha-badge-border-radius: "999px"
+  ha-switch-thumb-box-shadow: "0 2px 4px rgba(6, 48, 63, .35)"
   mdc-shape-small: "8px"
-  mdc-shape-medium: "8px"
-  mdc-shape-large: "8px"
+  mdc-shape-medium: "18px"
+  mdc-shape-large: "18px"
   ha-card-border-width: "1px"
-  button-card-border-radius: "8px"
+  button-card-border-radius: "18px"
   card-mod-theme: "JI Baltic"
   card-mod-card: |
     ha-card {
       position: relative;
-      border: 1px solid var(--ji-outline);
+      overflow: hidden;
+      border: 1px solid var(--ha-card-border-color);
       background: var(--ji-st-panel);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
     }
     ha-card::after {
       content: "";
       position: absolute;
       left: 0;
-      top: 16px;
-      width: 3px;
-      height: 20px;
-      border-radius: 0 2px 2px 0;
-      background: var(--ji-primary);
+      right: 0;
+      bottom: 0;
+      height: 8px;
       z-index: 1;
       pointer-events: none;
+      background: var(--ji-st-wave) 0 0 / 40px 8px repeat-x;
+    }
+    :host(hui-heading-card) ha-card::after { display: none; }
+    ha-tile-icon { position: relative; }
+    ha-tile-icon::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--tile-icon-size, 36px);
+      height: var(--tile-icon-size, 36px);
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .7) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 50% 38%, transparent 50%, var(--ji-st-sphere) 100%);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      ha-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--ji-surface); }
     }
   modes:
     light:
@@ -283,8 +306,8 @@
       primary-background-color: "#EDF1F3"
       secondary-background-color: "#EAF0F2"
       card-background-color: "#FFFFFF"
-      ha-card-background: "#FFFFFF"
-      ha-card-border-color: "#E0E7EA"
+      ha-card-background: "rgba(255, 255, 255, .66)"
+      ha-card-border-color: "rgba(255, 255, 255, .55)"
       divider-color: "#E0E7EA"
       app-header-background-color: "#FFFFFF"
       app-header-text-color: "#0E1C22"
@@ -350,11 +373,23 @@
       ji-danger-bg: "#FBE4DF"
       ji-info: "#2B7FA8"
       ji-info-bg: "#E2F0F7"
-      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
-      ji-st-panel: "rgba(255,255,255,.74)"
-      ji-st-hair: "rgba(24,156,228,.16)"
+      ha-card-box-shadow: "inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 24px -10px rgba(10, 64, 85, .12)"
+      ji-card-surface: "rgba(255, 255, 255, .66)"
+      ji-card-shadow: "inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 24px -10px rgba(10, 64, 85, .12)"
+      ha-switch-checked-background-color: "#12647E"
+      ha-switch-checked-border-color: "#12647E"
+      ha-switch-checked-thumb-background-color: "#FFFFFF"
+      ha-switch-checked-thumb-border-color: "#FFFFFF"
+      ji-st-page: "radial-gradient(60% 50% at 85% 0%,rgba(91, 184, 212,.35),transparent 70%),linear-gradient(180deg,#EDF1F3,#DCEEF4)"
+      ji-st-panel: "rgba(255, 255, 255, .66)"
+      ji-st-hair: "rgba(18, 100, 126, .12)"
       ji-st-track: "#E4E7EC"
-      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.16) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.22),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(21,87,192,.12),transparent 70%),linear-gradient(145deg,#FFFFFF,#DCEAF4)"
+      ji-st-wave-fill: "rgba(91, 184, 212, .28)"
+      ji-st-edge: "rgba(255, 255, 255, .55)"
+      ji-st-sphere: "rgba(6, 48, 63, .18)"
+      ji-st-card-shadow: "inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 24px -10px rgba(10, 64, 85, .12)"
+      lovelace-background: "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2260%22 viewBox=%220 0 240 60%22 fill=%22none%22 stroke=%22rgba%2818, 100, 126, .12%29%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 15q30-10 60 0t60 0 60 0 60 0M0 45q30-10 60 0t60 0 60 0 60 0%22/%3E%3C/svg%3E') 0 100%/240px 60px, radial-gradient(60% 50% at 85% 0%,rgba(91, 184, 212,.35),transparent 70%),linear-gradient(180deg,#EDF1F3,#DCEEF4)"
+      ji-st-wave: "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%228%22 viewBox=%220 0 40 8%22%3E%3Cpath d=%22M0 4q10-5 20 0t20 0V8H0z%22 fill=%22rgba%2891, 184, 212, .28%29%22/%3E%3C/svg%3E')"
       ji-baltic-photo: "url('/local/ji/baltic/sea-light.webp')"
       ji-accent-container: "#FBEAD2"
       ji-on-accent-container: "#5A3608"
@@ -370,8 +405,8 @@
       primary-background-color: "#0C141A"
       secondary-background-color: "#1B2A35"
       card-background-color: "#14202A"
-      ha-card-background: "#14202A"
-      ha-card-border-color: "#243540"
+      ha-card-background: "rgba(20, 32, 42, .66)"
+      ha-card-border-color: "rgba(91, 184, 212, .16)"
       divider-color: "#243540"
       app-header-background-color: "#14202A"
       app-header-text-color: "#E6EEF2"
@@ -437,11 +472,23 @@
       ji-danger-bg: "#3A1812"
       ji-info: "#6FB8DC"
       ji-info-bg: "#0E2A38"
-      ji-st-page: "radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
-      ji-st-panel: "rgba(24,28,35,.72)"
-      ji-st-hair: "rgba(24,156,228,.13)"
+      ha-card-box-shadow: "inset 0 1px 0 rgba(255, 255, 255, .09), 0 8px 24px -10px rgba(0, 0, 0, .45)"
+      ji-card-surface: "rgba(20, 32, 42, .66)"
+      ji-card-shadow: "inset 0 1px 0 rgba(255, 255, 255, .09), 0 8px 24px -10px rgba(0, 0, 0, .45)"
+      ha-switch-checked-background-color: "#5BB8D4"
+      ha-switch-checked-border-color: "#5BB8D4"
+      ha-switch-checked-thumb-background-color: "#FFFFFF"
+      ha-switch-checked-thumb-border-color: "#FFFFFF"
+      ji-st-page: "radial-gradient(60% 50% at 85% 0%,rgba(47, 143, 168,.35),transparent 70%),linear-gradient(180deg,#14202A,#0C141A)"
+      ji-st-panel: "rgba(20, 32, 42, .66)"
+      ji-st-hair: "rgba(91, 184, 212, .12)"
       ji-st-track: "#2A303A"
-      lovelace-background: "repeating-linear-gradient(120deg,transparent 0 15px,rgba(24,156,228,.13) 15px 16px), radial-gradient(40% 45% at 100% 0%,rgba(24,156,228,.2),transparent 70%),radial-gradient(35% 40% at 0% 100%,rgba(95,179,240,.08),transparent 70%),linear-gradient(145deg,#181C23,#0F1C27)"
+      ji-st-wave-fill: "rgba(47, 143, 168, .28)"
+      ji-st-edge: "rgba(91, 184, 212, .16)"
+      ji-st-sphere: "rgba(0, 0, 0, .35)"
+      ji-st-card-shadow: "inset 0 1px 0 rgba(255, 255, 255, .09), 0 8px 24px -10px rgba(0, 0, 0, .45)"
+      lovelace-background: "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2260%22 viewBox=%220 0 240 60%22 fill=%22none%22 stroke=%22rgba%2891, 184, 212, .12%29%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 15q30-10 60 0t60 0 60 0 60 0M0 45q30-10 60 0t60 0 60 0 60 0%22/%3E%3C/svg%3E') 0 100%/240px 60px, radial-gradient(60% 50% at 85% 0%,rgba(47, 143, 168,.35),transparent 70%),linear-gradient(180deg,#14202A,#0C141A)"
+      ji-st-wave: "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%228%22 viewBox=%220 0 40 8%22%3E%3Cpath d=%22M0 4q10-5 20 0t20 0V8H0z%22 fill=%22rgba%2847, 143, 168, .28%29%22/%3E%3C/svg%3E')"
       ji-baltic-photo: "url('/local/ji/baltic/sea-dark.webp')"
       ji-accent-container: "#3A2A12"
       ji-on-accent-container: "#F6DCB4"
