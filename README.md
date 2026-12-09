@@ -1,7 +1,7 @@
 # JI Engineering Style — Home Assistant theme pack
 
 The JI Engineering Style design system, as a set of Home Assistant frontend
-themes. One package, eleven themes,
+themes. One package, fifteen themes,
 each carrying **light + dark** modes that follow Home Assistant's own dark-mode
 setting. Colours, tight radii and the Manrope/JetBrains type pair come straight
 from the design system's single source of truth (`web/ji.css` + `themes/*.css`);
@@ -11,10 +11,11 @@ the theme YAML is generated from it, not hand-tuned.
 
 ## What you get
 
-- **11 themes** — the base brand identity plus ten palettes (Baltic, Polish,
-  Tatra, Mazury, Forest, Graphite, Copper, Nord, HighVis, Terminal).
+- **15 themes** — the base brand identity, ten palettes (Baltic, Polish,
+  Tatra, Mazury, Forest, Graphite, Copper, Nord, HighVis, Terminal) and four full
+  styles (Baltic Ops, Khaki Field, Liquid HUD, Instrument).
 - **Light + dark** per theme, auto-following the frontend dark-mode setting.
-- **Tight JI radii** — 8px cards, 5px controls (not the generic 12–24px look).
+- **Tight JI radii** in the palette themes — 8px cards, 5px controls (styles bring their own) (not the generic 12–24px look).
 - The **channel-tick signature** — the 3px accent bar on the leading edge of
   every card, the mark that makes an interface recognisably JI.
 - **Manrope / JetBrains Mono** across the UI, with system fallbacks.
@@ -39,6 +40,22 @@ neither.
 | JI Nord | `#5E81AC` / `#88C0D0` | frost `#88C0D0` | `ji-design-system/themes/nord.css` |
 | JI HighVis | `#E8900D` / `#FFB22E` | graphite `#2B2F36` | `ji-design-system/themes/highvis.css` |
 | JI Terminal | `#1E7A42` / `#3BD16F` | green `#2FB85F` | `ji-design-system/themes/terminal.css` |
+
+### Styles
+
+A style is more than a palette: it also sets the faces, the radii, the dashboard
+background (`lovelace-background`) and the card look (card-mod). Source:
+`ji-design-system/styles/<slug>.css`.
+
+| Theme | Faces | Background | Cards (card-mod) |
+|---|---|---|---|
+| JI Baltic Ops | IBM Plex Serif headings, Manrope | aurora + diagonal hairlines | frosted glass, channel tick |
+| JI Khaki Field | Saira Stencil One, IBM Plex Sans Condensed | khaki paper, contour lines, km grid | hard double frame, hazard tape slides in on hover |
+| JI Liquid HUD | Space Grotesk headings, Manrope | radial blue field, waves | glass with HUD corner brackets, radius 20 |
+| JI Instrument | Space Grotesk, Space Mono | millimetre grid | screws, edge VU scale, needle swings up on hover |
+
+The moving layers of the web styles (waves, direction finding, nodes, VU needle
+ballistics) need page JS and are not part of the HA themes.
 
 Values are the resolved `--ji-*` role tokens from each source file; the YAML is
 regenerated from them, so the table and the themes cannot drift apart.
@@ -75,7 +92,9 @@ the light/dark variant. For a dashboard-wide default, call `frontend.set_theme`.
 
 Both are off until you wire them; the theme is complete without them.
 
-### Fonts — Manrope + JetBrains Mono
+### Fonts — Manrope + JetBrains Mono (and the style faces)
+
+Updating from an earlier version: bump the `?v=` in `extra_module_url` (now `v=2`), or browsers keep the cached module without the style faces.
 
 A Home Assistant theme is a list of CSS variables and cannot register a
 `@font-face`, so the faces load from a small module. Copy `ji-font.js` to
@@ -85,10 +104,10 @@ A Home Assistant theme is a list of CSS variables and cannot register a
 frontend:
   themes: !include_dir_merge_named themes
   extra_module_url:
-    - /local/ji/ji-font.js?v=1
+    - /local/ji/ji-font.js?v=2
 ```
 
-It loads Manrope and JetBrains Mono from Google Fonts (the browser fetches them,
+It loads Manrope and JetBrains Mono, plus the faces of the four styles, from Google Fonts (the browser fetches them,
 not the HA host). For a fully offline panel, self-host the `.woff2` and change
 the `href` in `ji-font.js`.
 
@@ -103,7 +122,7 @@ and load it as a module:
 frontend:
   extra_module_url:
     - /hacsfiles/lovelace-card-mod/card-mod.js
-    - /local/ji/ji-font.js?v=1
+    - /local/ji/ji-font.js?v=2
 ```
 
 On Home Assistant 2026.11+ the Marketplace serves downloads from `/local/community/`, so the
