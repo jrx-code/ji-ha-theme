@@ -139,6 +139,14 @@ path keeps working after the upgrade.
 Without card-mod the `card-mod-*` keys are ignored and only the colours, radii
 and fonts apply.
 
+### Photo wallpapers
+
+JI Engineering, JI Forest, JI Graphite, JI Copper, JI Nord and JI Terminal set
+a photo wallpaper on every dashboard view through `lovelace-background`, with a
+light and a dark version. Copy the files from [assets/photos](assets/photos) to
+`/config/www/ji/photos/` with their original filenames. Without them the views
+keep the plain page colour.
+
 ### Baltic waves
 
 Copy `ji-baltic-motion.js` to `/config/www/ji/` and register

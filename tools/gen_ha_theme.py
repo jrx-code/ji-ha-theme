@@ -85,6 +85,21 @@ CARD_FINISH = {
     },
 }
 
+# Dashboard wallpaper for the palette themes: a photo per mode, copied to
+# /config/www/ji/photos/ (README). The page colour stays as the last layer, so a
+# missing file leaves the plain background instead of a blank one.
+PHOTO = {
+    "JI Engineering": "engineering", "JI Forest": "forest", "JI Graphite": "graphite",
+    "JI Copper": "copper", "JI Nord": "nord", "JI Terminal": "terminal",
+}
+
+def photo_rows(rows, name, mode):
+    if name not in PHOTO:
+        return rows
+    page = dict(rows)["primary-background-color"]
+    url = f"/local/ji/photos/{PHOTO[name]}-photo-{mode}.webp"
+    return rows + [("lovelace-background", f"url('{url}') 60% center / cover no-repeat fixed, {page}")]
+
 def finish_rows(rows, name, mode):
     if name not in CARD_FINISH:
         return rows
@@ -325,7 +340,7 @@ def emit_theme(name, slug, desc, style_slug=None):
     for mode, t in (("light", light), ("dark", dark)):
         L.append(f'    {mode}:')
         rows = finish_rows(list(mode_vars(t, style=style is not None)), name, mode)
-        for k, v in sea_glass_rows(rows, name, t):
+        for k, v in photo_rows(sea_glass_rows(rows, name, t), name, mode):
             L.append(f'      {k}: {q(v)}')
         if style:
             for k, v in style["extra"](t, mode):
