@@ -51,13 +51,18 @@ background (`lovelace-background`) and the card look (card-mod). Source:
 
 | Theme | Faces | Background | Cards (card-mod) |
 |---|---|---|---|
-| JI Baltic | IBM Plex Serif headings, Manrope | aurora + diagonal hairlines | frosted glass, channel tick |
+| JI Baltic | IBM Plex Serif headings, Manrope | teal aurora + wave lines | sea glass: radius 18, wave along the bottom edge, glass tile icons, pill buttons |
 | JI Khaki Field | Saira Stencil One, IBM Plex Sans Condensed | khaki paper, contour lines, km grid | hard double frame, hazard tape slides in on hover |
 | JI Liquid HUD | Space Grotesk headings, Manrope | radial blue field, waves | glass with HUD corner brackets, radius 20 |
 | JI Instrument | Space Grotesk, Space Mono | millimetre grid | screws, edge VU scale, needle swings up on hover |
 
 The YAML themes render their dashboard backgrounds as static CSS. JI Baltic also
 supports the optional waves card below.
+
+Without card-mod, JI Baltic still sets its sea-glass shape through theme variables:
+18 px translucent cards with a top highlight, pill buttons, features and badges, round
+tile icons and a white switch thumb on a teal track. card-mod adds the blur, the wave
+along the bottom edge of each card and the glass shading on tile icons.
 
 Values are the resolved `--ji-*` role tokens from each source file; the YAML is
 regenerated from them, so the table and the themes cannot drift apart.

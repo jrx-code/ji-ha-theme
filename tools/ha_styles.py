@@ -41,26 +41,89 @@ def _vu(ink, acc):
     return "url(\"data:image/svg+xml," + urllib.parse.quote(svg, safe=" =:/,") + "\")"
 
 
+# JI Baltic "Fala" (sea glass): the Baltic Ops page, glass and hairlines re-tinted from the
+# Baltic palette (themes/baltic.css), so nothing keeps the Baltic Ops azure. The aurora uses
+# the stops of the Baltic --ji-gradient (#5BB8D4 light, #2F8FA8 dark).
+FALA_AURORA = {"light": "91, 184, 212", "dark": "47, 143, 168"}
+FALA_WAVES = ('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" '
+              'fill="none" stroke="{c}" stroke-width="1.2"><path d="M0 15q30-10 60 0t60 0 60 0 60 0'
+              'M0 45q30-10 60 0t60 0 60 0 60 0"/></svg>')
+FALA_EDGE = ('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="8" viewBox="0 0 40 8">'
+             '<path d="M0 4q10-5 20 0t20 0V8H0z" fill="{c}"/></svg>')
+
+
+def _rgb(hex_):
+    h = hex_.lstrip("#")
+    return f"{int(h[0:2], 16)}, {int(h[2:4], 16)}, {int(h[4:6], 16)}"
+
+
+def _svg(markup):
+    return "data:image/svg+xml," + urllib.parse.quote(markup, safe=" =:/,")
+
+
+def fala(t, mode):
+    """Sea-glass tokens for JI Baltic, derived from the resolved Baltic roles of one mode."""
+    t = dict(t)
+    primary, surface = _rgb(t["--ji-primary"]), _rgb(t["--ji-surface"])
+    aurora = FALA_AURORA[mode]
+    if mode == "light":
+        page = (f"radial-gradient(60% 50% at 85% 0%,rgba({aurora},.35),transparent 70%),"
+                f"linear-gradient(180deg,{t['--ji-bg']},{t['--ji-primary-container']})")
+        edge, shadow, sphere = "rgba(255, 255, 255, .55)", "rgba(10, 64, 85, .12)", "rgba(6, 48, 63, .18)"
+        top = "rgba(255, 255, 255, .7)"
+    else:
+        page = (f"radial-gradient(60% 50% at 85% 0%,rgba({aurora},.35),transparent 70%),"
+                f"linear-gradient(180deg,{t['--ji-surface']},{t['--ji-bg']})")
+        edge, shadow, sphere = f"rgba({primary}, .16)", "rgba(0, 0, 0, .45)", "rgba(0, 0, 0, .35)"
+        top = "rgba(255, 255, 255, .09)"
+    t["--ji-st-page"] = page
+    t["--ji-st-panel"] = f"rgba({surface}, .66)"
+    t["--ji-st-hair"] = f"rgba({primary}, .12)"
+    t["--ji-st-wave-fill"] = f"rgba({aurora}, .28)"
+    t["--ji-st-edge"] = edge
+    t["--ji-st-sphere"] = sphere
+    t["--ji-st-card-shadow"] = f"inset 0 1px 0 {top}, 0 8px 24px -10px {shadow}"
+    return t
+
+
 CARD = {
     "baltic-ops": """
 ha-card {
   position: relative;
-  border: 1px solid var(--ji-outline);
+  overflow: hidden;
+  border: 1px solid var(--ha-card-border-color);
   background: var(--ji-st-panel);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 ha-card::after {
   content: "";
   position: absolute;
   left: 0;
-  top: 16px;
-  width: 3px;
-  height: 20px;
-  border-radius: 0 2px 2px 0;
-  background: var(--ji-primary);
+  right: 0;
+  bottom: 0;
+  height: 8px;
   z-index: 1;
   pointer-events: none;
+  background: var(--ji-st-wave) 0 0 / 40px 8px repeat-x;
+}
+:host(hui-heading-card) ha-card::after { display: none; }
+ha-tile-icon { position: relative; }
+ha-tile-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tile-icon-size, 36px);
+  height: var(--tile-icon-size, 36px);
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .7) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 50% 38%, transparent 50%, var(--ji-st-sphere) 100%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  ha-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--ji-surface); }
 }
 """,
     "khaki-field": """
@@ -157,6 +220,8 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None
     palette_light, palette_dark = palette if palette else ({}, {})
     light = resolve(base_light | l_raw | palette_light)
     dark = resolve(base_dark | l_raw | d_raw | palette_dark)
+    if slug == "baltic-ops" and palette:
+        light, dark = fala(light, "light"), fala(dark, "dark")
     g = lambda t, k: t[f"--ji-{k}"]
 
     contour = _url(css, "mask:url(") if slug == "khaki-field" else None
@@ -165,7 +230,7 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None
     def background(t):
         page = g(t, "st-page")
         if slug == "baltic-ops":
-            return f"repeating-linear-gradient(120deg,transparent 0 15px,{g(t, 'st-hair')} 15px 16px), {page}"
+            return f"url('{_svg(FALA_WAVES.format(c=g(t, 'st-hair')))}') 0 100%/240px 60px, {page}"
         if slug == "khaki-field":
             c = contour.replace('stroke="%23000"', 'stroke="' + urllib.parse.quote(g(t, "st-contour")) + '"')
             grid = g(t, "st-grid")
@@ -182,6 +247,7 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None
         rows = [(k[2:], v) for k, v in t.items() if k.startswith("--ji-st-")]
         rows.append(("lovelace-background", background(t)))
         if slug == "baltic-ops":
+            rows.append(("ji-st-wave", f"url('{_svg(FALA_EDGE.format(c=g(t, 'st-wave-fill')))}')"))
             rows.append(("ji-baltic-photo", f"url('/local/ji/baltic/sea-{mode}.webp')"))
             rows.extend(
                 (f"ji-{role}", g(t, role))
@@ -194,6 +260,7 @@ def load(DS, slug, base_light, base_dark, decls, resolve, block, *, palette=None
     return {
         "modes": (light, dark),
         "sans": g(light, "font"), "mono": g(light, "mono"), "heading": g(light, "font-heading"),
-        "rc": {"card": g(light, "rc-card"), "btn": g(light, "rc-card" if slug == "baltic-ops" else "rc-btn")},
+        "rc": ({"card": "18px", "btn": "999px"} if slug == "baltic-ops"
+               else {"card": g(light, "rc-card"), "btn": g(light, "rc-btn")}),
         "cardmod": CARD[slug], "extra": extra,
     }
