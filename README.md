@@ -206,12 +206,12 @@ through `input_select.select_option`. `Fale w tle` remains a browser setting.
 |---|---|
 | ![Baltic light](docs/baltic-light.png) | ![Baltic dark](docs/baltic-dark.png) |
 | **JI Baltic — light** | **JI Baltic — dark** |
-| ![Graphite dark](docs/graphite-dark.png) | |
-| **JI Graphite — dark** | |
+| ![Engineering light](docs/engineering-light.png) | ![Graphite dark](docs/graphite-dark.png) |
+| **JI Engineering — light** | **JI Graphite — dark** |
 
-Screenshots from the JI test instance with card-mod and the font module loaded.
-Baltic shows the combined theme on Home Assistant 2026.12.0. Graphite was
-captured on 2026.9.1.
+Screenshots from the JI test instance on Home Assistant 2026.12.0 with card-mod
+loaded. Baltic shows the sea-glass finish and the wave background; Engineering
+and Graphite show the photo wallpapers.
 
 ## Source of truth / regenerating
 
