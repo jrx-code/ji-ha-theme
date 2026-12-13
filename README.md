@@ -9,6 +9,10 @@ the theme YAML is generated from it, not hand-tuned.
 
 ![JI Baltic — light](docs/baltic-light.png)
 
+The repository also holds the **JI Style panel**, a small integration that
+installs these themes itself and adds a sidebar panel to pick the theme, its
+background (photos and vector backgrounds) and light or dark mode in one place.
+
 ## What you get
 
 - **10 themes** including Baltic, which combines the sea and amber palette
@@ -94,6 +98,54 @@ themes (Developer Tools → YAML → *Reload Themes*, or restart).
 
 Profile (bottom-left avatar) → **Theme** → pick `JI Baltic` (or any other) and
 the light/dark variant. For a dashboard-wide default, call `frontend.set_theme`.
+
+## JI Style panel (integration)
+
+`custom_components/ji_style` is the same product with a control panel on top.
+It writes `themes/ji-engineering/ji-engineering.yaml` into your configuration
+(the path the theme install uses, so the two never compete), reloads themes,
+and adds **JI Style** to the sidebar.
+
+![JI Style panel](docs/panel-baltic-dark.png)
+
+- **Theme** loads one of the 10 designs.
+- **Background** lists the choices for that design: a light and a dark photo
+  for every palette theme, waves or a sea photo for JI Baltic, a measurement
+  grid or a workbench photo for JI Instrument, vector waves or liquid glass for
+  JI Liquid HUD, a contour map or aerial terrain for JI Khaki Field. Each theme
+  remembers its own background.
+- **Appearance** is `auto`, `light` or `dark`; auto follows Home Assistant.
+
+Dashboard views get the chosen background (still images) unless a view sets its
+own. Images and fonts ship with the integration, nothing is loaded from outside
+your instance, and it sends no telemetry.
+
+The choice is shared: it becomes the default theme (`frontend.set_theme`) and is
+written into every user's profile, and picking a JI theme in a profile changes it
+for everyone. Three `select` entities (`select.ji_style_theme`,
+`select.ji_style_background`, `select.ji_style_appearance`) let automations
+change it:
+
+```yaml
+action: select.select_option
+target:
+  entity_id: select.ji_style_theme
+data:
+  option: JI Baltic
+```
+
+Set the theme before selecting a background from its options.
+
+**Install.** Needs Home Assistant 2026.12 or newer. HACS currently lists this
+repository as a theme, which installs the theme file only. Until it is listed
+as an integration, copy `custom_components/ji_style` into the
+`custom_components` folder of your configuration and restart. Then go to
+**Settings → Devices & services → Add integration → JI Engineering Style** and
+open **JI Style** from the sidebar. `frontend: themes: !include_dir_merge_named
+themes` must be in `configuration.yaml`; if it is missing, a repair issue says so.
+
+The catalog, photos and vector backgrounds of the panel are generated from the
+theme file: `uv run --no-project --with pyyaml python tools/build_catalog.py`.
 
 ## The two optional extras
 
@@ -205,13 +257,21 @@ through `input_select.select_option`. `Fale w tle` remains a browser setting.
 | | |
 |---|---|
 | ![Baltic light](docs/baltic-light.png) | ![Baltic dark](docs/baltic-dark.png) |
-| **JI Baltic — light** | **JI Baltic — dark** |
+| **JI Baltic, light** | **JI Baltic, dark** |
 | ![Engineering light](docs/engineering-light.png) | ![Graphite dark](docs/graphite-dark.png) |
-| **JI Engineering — light** | **JI Graphite — dark** |
+| **JI Engineering, light** | **JI Graphite, dark** |
+| ![Baltic sea photo dark](docs/baltic-sea-dark.png) | ![Instrument workbench](docs/instrument-workbench-dark.png) |
+| **JI Baltic, sea photo, dark** | **JI Instrument, workbench photo** |
+| ![Khaki terrain](docs/khaki-terrain-light.png) | ![Nord photo dark](docs/nord-photo-dark.png) |
+| **JI Khaki Field, terrain** | **JI Nord, photo, dark** |
+| ![Liquid HUD glass](docs/liquid-hud-glass-dark.png) | ![Instrument grid](docs/instrument-dark.png) |
+| **JI Liquid HUD, glass** | **JI Instrument, grid** |
+
+<img src="docs/baltic-dark-phone.png" alt="JI Baltic dark on a phone" width="260">
 
 Screenshots from the JI test instance on Home Assistant 2026.12.0 with card-mod
-loaded. Baltic shows the sea-glass finish and the wave background; Engineering
-and Graphite show the photo wallpapers.
+loaded. The photo backgrounds of Instrument, Liquid HUD and Khaki Field come with
+the JI Style panel; the other photos also work with the theme file alone.
 
 ## Source of truth / regenerating
 

@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add JI Engineering Style",
+        "description": "Install the JI themes and create the JI Style sidebar panel and its appearance controls."
+      }
+    },
+    "abort": {
+      "already_configured": "JI Engineering Style is already configured."
+    }
+  },
+  "entity": {
+    "select": {
+      "theme": {
+        "name": "Theme"
+      },
+      "background": {
+        "name": "Background",
+        "state": {
+          "photo": "Photo",
+          "default": "Default",
+          "lines": "Waves",
+          "sea": "Sea",
+          "terrain": "Terrain",
+          "glass": "Glass",
+          "workbench": "Workbench"
+        }
+      },
+      "appearance": {
+        "name": "Appearance",
+        "state": {
+          "auto": "Auto",
+          "light": "Light",
+          "dark": "Dark"
+        }
+      }
+    }
+  },
+  "issues": {
+    "themes_not_loaded": {
+      "title": "Themes are not loaded",
+      "description": "JI Engineering Style saved its themes to `{path}`, but Home Assistant does not load that folder. Add `themes: !include_dir_merge_named themes` under `frontend:` in configuration.yaml and restart Home Assistant."
+    }
+  }
+}

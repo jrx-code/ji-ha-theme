@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>JI Liquid HUD waves</title>
+  <defs>
+    <radialGradient id="field" cx="8%" cy="4%" r="104%">
+      <stop stop-color="#D3E2FA"/>
+      <stop offset=".58" stop-color="#F3F7FD"/>
+      <stop offset="1" stop-color="#F9FBFE"/>
+    </radialGradient>
+    <linearGradient id="ribbon-fill" x2="0" y2="1">
+      <stop stop-color="#189CE4" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#189CE4" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="wave-ink">
+      <stop stop-color="#189CE4" stop-opacity=".26"/>
+      <stop offset=".58" stop-color="#189CE4" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#189CE4" stop-opacity=".78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#field)"/>
+  <g class="ribbons">
+    <path d="M-240 620C230 535 560 908 1100 788S1650 508 2200 635V1160H-240Z"
+          fill="url(#ribbon-fill)"/>
+    <path d="M-240 780C296 602 570 965 1150 852S1710 674 2200 762V1160H-240Z"
+          fill="url(#ribbon-fill)" opacity=".64"/>
+    <g fill="none" stroke="url(#wave-ink)">
+      <path d="M-240 620C230 535 560 908 1100 788S1650 508 2200 635" stroke-width="2.2"/>
+      <path d="M-240 672C230 574 566 925 1110 810S1640 556 2200 667" opacity=".8"/>
+      <path d="M-240 730C260 586 574 948 1125 835S1680 605 2200 706" opacity=".56"/>
+      <path d="M-240 780C296 602 570 965 1150 852S1710 674 2200 762" stroke-width="1.6"/>
+      <path d="M-240 866C280 666 590 1005 1170 897S1720 733 2200 820" opacity=".46"/>
+      <path d="M-240 972C360 718 615 1085 1200 956S1760 797 2200 870" opacity=".35"/>
+    </g>
+  </g>
+  <path d="M55 114V55h59m1692 0h59v59m0 852v59h-59m-1692 0H55v-59"
+        fill="none" stroke="#189CE4" stroke-width="2" opacity=".38"/>
+</svg>
