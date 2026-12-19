@@ -1,0 +1,13 @@
+name: Design contract
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3-pytest python3-yaml
+          python3 -m pytest -q

@@ -1,7 +1,7 @@
 # JI Engineering Style — Home Assistant theme pack
 
 The JI Engineering Style design system, as a set of Home Assistant frontend
-themes. One package, ten themes,
+themes. One package, 15 themes,
 each carrying **light + dark** modes that follow Home Assistant's own dark-mode
 setting. Colours, tight radii and the Manrope/JetBrains type pair come straight
 from the design system's single source of truth (`web/ji.css` + `themes/*.css`);
@@ -9,13 +9,13 @@ the theme YAML is generated from it, not hand-tuned.
 
 ![JI Baltic — light](docs/baltic-light.png)
 
-The repository also holds the **JI Style panel**, a small integration that
-installs these themes itself and adds a sidebar panel to pick the theme, its
-background (photos and vector backgrounds) and light or dark mode in one place.
+This download contains themes only. The optional [JI Style panel](https://github.com/jrx-code/ji-style)
+is distributed separately. Choose one installer for the theme file.
+Existing panel users should update the integration through its own repository.
 
 ## What you get
 
-- **10 themes** including Baltic, which combines the sea and amber palette
+- **15 themes** including Baltic, which combines the sea and amber palette
   with the Baltic Ops style.
 - **Light + dark** per theme, auto-following the frontend dark-mode setting.
 - **Tight JI radii** in the palette themes — 8px cards, 5px controls (styles bring their own) (not the generic 12–24px look).
@@ -30,7 +30,7 @@ neither.
 
 JI Engineering cards also carry a finish that needs neither: a solid
 `ha-card-background` with an inset `ha-card-box-shadow` that lights the top of
-the card. The values are set in `CARD_FINISH` in `tools/gen_ha_theme.py` and
+the card. The values are set in `CARD_FINISH` in the design system generator and
 mirrored as `ji-card-surface` and `ji-card-shadow` for the JI Style panel. A
 gradient cannot go into `ha-card-background`, because the calendar panel and the
 automation trace graph read it as `background-color`.
@@ -46,6 +46,10 @@ automation trace graph read it as `background-color`.
 | JI Copper | `#394450` / `#AEB9C6` | copper `#C2703D` | `ji-design-system/themes/copper.css` |
 | JI Nord | `#5E81AC` / `#88C0D0` | frost `#88C0D0` | `ji-design-system/themes/nord.css` |
 | JI Terminal | `#1E7A42` / `#3BD16F` | green `#2FB85F` | `ji-design-system/themes/terminal.css` |
+| JI Polish | `#C8102E` / `#FF7A88` | `#C8A23C` | `tokens/palettes.json` |
+| JI Tatra | `#3E4A5B` / `#9FB2C6` | `#4C8C5A` | `tokens/palettes.json` |
+| JI Mazury | `#1F6E6A` / `#5FC6BC` | `#C9A227` | `tokens/palettes.json` |
+| JI High-Vis | `#E8900D` / `#FFB22E` | `#2B2F36` | `tokens/palettes.json` |
 
 ### Styles
 
@@ -55,6 +59,7 @@ background (`lovelace-background`) and the card look (card-mod). Source:
 
 | Theme | Faces | Background | Cards (card-mod) |
 |---|---|---|---|
+| JI Baltic Ops | Manrope | blue gradient and lines | glass panel, radius 8 |
 | JI Baltic | IBM Plex Serif headings, Manrope | teal aurora + wave lines | sea glass: radius 18, wave along the bottom edge, glass tile icons, pill buttons |
 | JI Khaki Field | Saira Stencil One, IBM Plex Sans Condensed | khaki paper, contour lines, km grid | hard double frame, hazard tape slides in on hover |
 | JI Liquid HUD | Space Grotesk headings, Manrope | radial blue field, waves | glass with HUD corner brackets, radius 20 |
@@ -98,54 +103,6 @@ themes (Developer Tools → YAML → *Reload Themes*, or restart).
 
 Profile (bottom-left avatar) → **Theme** → pick `JI Baltic` (or any other) and
 the light/dark variant. For a dashboard-wide default, call `frontend.set_theme`.
-
-## JI Style panel (integration)
-
-`custom_components/ji_style` is the same product with a control panel on top.
-It writes `themes/ji-engineering/ji-engineering.yaml` into your configuration
-(the path the theme install uses, so the two never compete), reloads themes,
-and adds **JI Style** to the sidebar.
-
-![JI Style panel](docs/panel-baltic-dark.png)
-
-- **Theme** loads one of the 10 designs.
-- **Background** lists the choices for that design: a light and a dark photo
-  for every palette theme, waves or a sea photo for JI Baltic, a measurement
-  grid or a workbench photo for JI Instrument, vector waves or liquid glass for
-  JI Liquid HUD, a contour map or aerial terrain for JI Khaki Field. Each theme
-  remembers its own background.
-- **Appearance** is `auto`, `light` or `dark`; auto follows Home Assistant.
-
-Dashboard views get the chosen background (still images) unless a view sets its
-own. Images and fonts ship with the integration, nothing is loaded from outside
-your instance, and it sends no telemetry.
-
-The choice is shared: it becomes the default theme (`frontend.set_theme`) and is
-written into every user's profile, and picking a JI theme in a profile changes it
-for everyone. Three `select` entities (`select.ji_style_theme`,
-`select.ji_style_background`, `select.ji_style_appearance`) let automations
-change it:
-
-```yaml
-action: select.select_option
-target:
-  entity_id: select.ji_style_theme
-data:
-  option: JI Baltic
-```
-
-Set the theme before selecting a background from its options.
-
-**Install.** Needs Home Assistant 2026.12 or newer. HACS currently lists this
-repository as a theme, which installs the theme file only. Until it is listed
-as an integration, copy `custom_components/ji_style` into the
-`custom_components` folder of your configuration and restart. Then go to
-**Settings → Devices & services → Add integration → JI Engineering Style** and
-open **JI Style** from the sidebar. `frontend: themes: !include_dir_merge_named
-themes` must be in `configuration.yaml`; if it is missing, a repair issue says so.
-
-The catalog, photos and vector backgrounds of the panel are generated from the
-theme file: `uv run --no-project --with pyyaml python tools/build_catalog.py`.
 
 ## The two optional extras
 
@@ -275,16 +232,9 @@ the JI Style panel; the other photos also work with the theme file alone.
 
 ## Source of truth / regenerating
 
-The YAML is generated from the design system repo
-(`the JI design system`). To regenerate after a palette change there:
-
-```
-python3 tools/gen_ha_theme.py <path-to-ji-design-system> themes/ji-engineering.yaml
-```
-
-Do not hand-edit `themes/ji-engineering.yaml`; change the tokens in the design
-system and regenerate, so web, Android and Home Assistant stay one system.
+Run `python3 tools/build_catalog.py` and `python3 -m pytest -q` (pytest and PyYAML).
+See AGENTS.md for design updates.
 
 ## Licence
 
-MIT — see `LICENSE`.
+MIT. See LICENSE.

@@ -19,22 +19,3 @@ jobs:
         uses: hacs/action@main
         with:
           category: theme
-
-  validate-hacs-integration:
-    name: HACS (integration)
-    runs-on: ubuntu-latest
-    steps:
-      - name: HACS validation
-        uses: hacs/action@main
-        with:
-          category: integration
-          comment: false
-
-  hassfest:
-    name: Hassfest
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: home-assistant/actions/hassfest@master
